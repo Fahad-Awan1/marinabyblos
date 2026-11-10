@@ -13,11 +13,16 @@ function imageReady(src) {
 }
 
 /*
- * Sunset loader (ESPN-style themed loader + Lusion rolling counter):
- * a horizon draws, the sun rises with real load progress while the counter
- * rolls, then the sun swells into a circular window that reveals the hero.
- * Resolves when the page underneath should start its intro.
+ * Sunrise loader drawn from the Leyen mark (+ Lusion rolling counter):
+ * the mark's horizon bars draw, its moon bowl rises beneath, and its sun
+ * (rays + dome) climbs from behind the horizon with real load progress while
+ * the counter rolls. Then the sun swells and opens into a circular window
+ * that reveals the hero. Resolves when the page underneath should start its intro.
  */
+const RISE = 430;            // SVG units the rays start below the horizon
+const DOME_RISE = 150;       // the dome (sun disc) starts just hidden, so it peeks up from the first moment
+const SUN_C = [800, 521];    // centre of the sun dome in the mark's viewBox
+const ORIGIN = SUN_C.join(' ');
 export function runLoader() {
   const el = document.querySelector('.loader');
   const returning = document.documentElement.classList.contains('is-returning');
@@ -27,7 +32,20 @@ export function runLoader() {
   }
 
   const sun = el.querySelector('.loader__sun');
-  gsap.set(sun, { yPercent: 105, opacity: 1 });
+  const markSvg = el.querySelector('.loader__mark');
+  const rays = el.querySelector('.loader__rays');
+  const dome = el.querySelector('.loader__dome');
+  gsap.set(rays, { y: RISE });
+  gsap.set(dome, { y: DOME_RISE });
+  gsap.set('.loader__horizon', { scaleX: 0, svgOrigin: '800 520' });
+  gsap.set('.loader__water', { opacity: 0, scaleX: 0.2, svgOrigin: '800 640' });
+  // the sun's centre on screen (for the reveal window)
+  const sunCentre = () => {
+    const pt = markSvg.createSVGPoint();
+    pt.x = SUN_C[0]; pt.y = SUN_C[1];
+    const s = pt.matrixTransform(markSvg.getScreenCTM());
+    return [s.x, s.y];
+  };
   const odoEl = el.querySelector('[data-odo-loader]');
   buildOdo(odoEl, '000');
   const word = el.querySelector('.loader__word span');
@@ -39,12 +57,13 @@ export function runLoader() {
 
   gsap.timeline()
     .to('.loader__horizon', { scaleX: 1, duration: 1.1, ease: 'expo.inOut' })
-    .to('.loader__water i', { opacity: 0.9, scaleX: 1, duration: 1.2, stagger: 0.12, ease: 'expo.out' }, '-=0.5')
+    .to('.loader__water', { opacity: 1, scaleX: 1, duration: 1.2, ease: 'expo.out' }, '-=0.5')
     .from(['.loader__brand', '.loader__coords'], { autoAlpha: 0, y: 10, duration: 0.8, stagger: 0.1 }, 0.2)
     .from(word, { yPercent: 110, duration: 1, ease: 'expo.out' }, 0.5);
 
   const render = () => {
-    gsap.set(sun, { yPercent: 105 - state.p * 100 });
+    gsap.set(rays, { y: RISE * (1 - state.p) });
+    gsap.set(dome, { y: DOME_RISE * (1 - state.p) });
     setOdo(odoEl, Math.round(state.p * 100), { duration: 0.35 });
     if (!swapped && state.p > 0.62) {
       swapped = true;
@@ -64,9 +83,7 @@ export function runLoader() {
 
   return ready.then(() => new Promise((resolve) => {
     gsap.ticker.remove(tick);
-    const r = sun.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
+    const [cx, cy] = sunCentre();
     const reach = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
     const mask = { r: 0 };
 
@@ -77,19 +94,21 @@ export function runLoader() {
       },
     })
       .to(state, { p: 1, duration: 0.7, ease: 'power2.inOut', onUpdate: render })
-      .to(sun, { scale: 1.25, boxShadow: '0 0 160px 40px rgba(228,85,64,.55)', duration: 0.5, ease: 'power2.out' })
+      .to(sun, { scale: 1.25, svgOrigin: ORIGIN, duration: 0.5, ease: 'power2.out' })
+      .to(markSvg, { filter: 'drop-shadow(0px 0px 70px rgba(228, 85, 64, 0.65))', duration: 0.5, ease: 'power2.out' }, '<')
       .to(['.loader__brand', '.loader__coords', '.loader__word', '.loader__count', '.loader__water', '.loader__horizon'], { autoAlpha: 0, duration: 0.4 }, '<')
       .add(() => {
-        const sr = sun.getBoundingClientRect();
-        el.style.setProperty('--x', `${sr.left + sr.width / 2}px`);
-        el.style.setProperty('--y', `${sr.top + sr.height / 2}px`);
+        const [x, y] = sunCentre();
+        el.style.setProperty('--x', `${x}px`);
+        el.style.setProperty('--y', `${y}px`);
+        el.classList.add('is-revealing');
       })
       // the sun becomes a window onto the hero
       .to(mask, {
         r: reach, duration: 1.5, ease: 'expo.inOut',
         onUpdate: () => el.style.setProperty('--r', `${mask.r}px`),
       })
-      .to(sun, { scale: 14, opacity: 0, duration: 1.5, ease: 'expo.inOut' }, '<')
+      .to(sun, { scale: 14, svgOrigin: ORIGIN, opacity: 0, duration: 1.5, ease: 'expo.inOut' }, '<')
       .add(() => resolve({ quick: false, cx, cy }), '-=1.1');
   }));
 }

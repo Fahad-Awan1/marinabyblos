@@ -52,9 +52,12 @@
   <div class="loader" aria-hidden="true">
     <p class="loader__brand">Leyen Hotel <span>·</span> Dubai Marina</p>
     <div class="loader__scene">
-      <div class="loader__sky"><span class="loader__sun"></span></div>
-      <span class="loader__horizon"></span>
-      <div class="loader__water"><i></i><i></i><i></i></div>
+      <svg class="loader__mark" viewBox="400 120 800 875">
+        <defs><clipPath id="loader-sky"><rect x="-6000" y="-6000" width="13600" height="6540"/></clipPath></defs>
+        <g clip-path="url(#loader-sky)"><g class="loader__sun"><path class="loader__rays" d="M678.3 481.4L426.2 399.6M696.4 445.8L482.1 290M724.8 417.4L569 203.1M760.4 399.3L678.6 147.2M800 393L800 128M839.6 399.3L921.4 147.2M875.2 417.4L1031 203.1M903.6 445.8L1117.9 290M921.7 481.4L1173.8 399.6"/><path class="loader__dome" d="M672 540V521A128 128 0 0 1 928 521V540H883V521A83 83 0 0 0 717 521V540Z"/></g></g>
+        <path class="loader__horizon" d="M407 500H717V540H407ZM883 500H1193V540H883Z"/>
+        <path class="loader__water" fill-rule="evenodd" d="M407 595H717A83 83 0 0 0 883 595H1193A393 393 0 0 1 407 595ZM438.2 625H691.1A113 113 0 0 0 908.9 625H1161.8A363 363 0 0 1 438.2 625Z"/>
+      </svg>
     </div>
     <p class="loader__word"><span>Check in as a guest</span></p>
     <div class="loader__count"><span class="odo" data-odo-loader><span class="odo__col"></span><span class="odo__col"></span><span class="odo__col"></span></span></div>

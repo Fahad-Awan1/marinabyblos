@@ -163,6 +163,9 @@ html.lenis, html.lenis body { height: auto; }
 .loader {
   --r: 0px; --x: 50%; --y: 50%;
   position: fixed; inset: 0; z-index: 100; background: var(--night); color: var(--sand);
+}
+/* the reveal window is only applied once it opens (a closed radial mask still leaves a 1px hole) */
+.loader.is-revealing {
   -webkit-mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
           mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
 }
@@ -171,18 +174,12 @@ html.lenis, html.lenis body { height: auto; }
 .loader__brand span { color: var(--sun); }
 .loader__coords { position: absolute; left: var(--gutter); bottom: var(--gutter); font-size: 12px; letter-spacing: .24em; color: var(--muted-n); }
 .loader__scene { position: absolute; left: 50%; top: 46%; width: min(560px, 76vw); height: 280px; transform: translate(-50%, -50%); }
-.loader__sky { position: absolute; left: 0; right: 0; top: 0; height: 62%; overflow: hidden; }
-.loader__sun {
-  position: absolute; left: 50%; bottom: 0; width: 132px; height: 132px; margin-left: -66px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, var(--limestone) 0%, var(--sun-2) 30%, var(--sun) 62%, var(--terracotta) 100%);
-  box-shadow: 0 0 80px 10px rgba(228, 85, 64, .35); opacity: 0; /* JS owns its position (yPercent) */
-}
-.loader__horizon { position: absolute; left: 0; right: 0; top: 62%; height: 1px; background: var(--sand); transform: scaleX(0); }
-.loader__water { position: absolute; left: 10%; right: 10%; top: 68%; display: grid; gap: 14px; }
-.loader__water i { display: block; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--sun) 30%, var(--sun-2) 50%, var(--sun) 70%, transparent); opacity: 0; transform: scaleX(.2); }
-.loader__water i:nth-child(2) { margin: 0 12%; }
-.loader__water i:nth-child(3) { margin: 0 26%; }
-.loader__word { position: absolute; left: 0; right: 0; top: calc(46% + 170px); text-align: center; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 2rem); overflow: hidden; }
+/* the Leyen mark as the loader symbol (JS owns the transforms of its parts) */
+.loader__mark { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; transform: translate(-50%, -50%); overflow: visible; filter: drop-shadow(0px 0px 24px rgba(228, 85, 64, 0.3)); }
+.loader__rays { fill: none; stroke: var(--sand); stroke-width: 40; } /* same two colours as the nav mark: cream + Ember dome */
+.loader__dome { fill: var(--sun); }
+.loader__horizon, .loader__water { fill: var(--sand); }
+.loader__word { position: absolute; left: 0; right: 0; top: calc(46% + 196px); text-align: center; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 2rem); overflow: hidden; }
 .loader__word span { display: inline-block; }
 .loader__count { position: absolute; right: var(--gutter); bottom: calc(var(--gutter) - 10px); font-family: var(--cond); font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 600; font-size: clamp(4rem, 11vw, 9rem); }
 
