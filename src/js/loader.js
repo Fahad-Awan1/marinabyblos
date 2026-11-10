@@ -77,7 +77,7 @@ export function runLoader() {
       },
     })
       .to(state, { p: 1, duration: 0.7, ease: 'power2.inOut', onUpdate: render })
-      .to(sun, { scale: 1.25, boxShadow: '0 0 160px 40px rgba(238,138,60,.55)', duration: 0.5, ease: 'power2.out' })
+      .to(sun, { scale: 1.25, boxShadow: '0 0 160px 40px rgba(228,85,64,.55)', duration: 0.5, ease: 'power2.out' })
       .to(['.loader__brand', '.loader__coords', '.loader__word', '.loader__count', '.loader__water', '.loader__horizon'], { autoAlpha: 0, duration: 0.4 }, '<')
       .add(() => {
         const sr = sun.getBoundingClientRect();

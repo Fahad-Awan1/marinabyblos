@@ -12,6 +12,7 @@ import { initMarquees } from './js/marquee.js';
 import { initStory } from './js/story.js';
 import { initAmenities } from './js/amenities.js';
 import { initSections } from './js/sections.js';
+import { initMark } from './js/mark.js';
 
 window.__mbh = true; // tells the inline safety timer that JS booted
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -33,6 +34,7 @@ initReveals();
 initMarquees();
 initAmenities();
 initSections();
+initMark(); // logo keeps its own sun/moon cycle
 initNav(); // its colour-switch triggers span every section, so they go after all pins
 
 // WebGL is desktop-only and loaded on demand so it never blocks first paint.

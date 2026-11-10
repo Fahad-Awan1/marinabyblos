@@ -3,11 +3,17 @@ import fs from 'node:fs';
 
 export const WIDTHS = [480, 800, 1200, 1600, 2200, 2560];
 
+// Ids starting with "photos/" are our own source files (photos/ folder), resized by
+// scripts/build-photos.mjs into WebP variants. Everything else is a Wix media id.
+export const isPhoto = (id) => id.startsWith('photos/');
+
 export const remoteUrl = (id, w, h, q = 78) =>
-  `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_${q},enc_avif,quality_auto/${id}`;
+  isPhoto(id)
+    ? localUrl(id, w, h, q) // no CDN copy: run `npm run images` to build it
+    : `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_${q},enc_avif,quality_auto/${id}`;
 
 // Self-hosted copy of a specific variant (downloaded by scripts/fetch-images.mjs into public/img).
-export const localName = (id, w, h, q = 78) => `${id.replace(/[^a-z0-9]/gi, '_')}-${w}x${h}-q${q}.avif`;
+export const localName = (id, w, h, q = 78) => `${id.replace(/[^a-z0-9]/gi, '_')}-${w}x${h}-q${q}.${isPhoto(id) ? 'webp' : 'avif'}`;
 export const localUrl = (id, w, h, q) => `/img/${localName(id, w, h, q)}`;
 
 const PUBLIC_IMG = new URL('./public/img/', import.meta.url);

@@ -4,7 +4,7 @@
 // from scripts, but a browser gets through). Set CHROME=<path> to override.
 import fs from 'node:fs';
 import puppeteer from 'puppeteer-core';
-import { collect, remoteUrl, localName } from '../image-config.mjs';
+import { collect, remoteUrl, localName, isPhoto } from '../image-config.mjs';
 
 const CHROME = process.env.CHROME
   || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -14,7 +14,7 @@ const outDir = new URL('../public/img/', import.meta.url);
 fs.mkdirSync(outDir, { recursive: true });
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const needed = collect(html);
+const needed = collect(html).filter((v) => !isPhoto(v.id)); // own photos: scripts/build-photos.mjs
 
 // remove variants the page no longer uses
 const keep = new Set(needed.map((v) => localName(v.id, v.w, v.h, v.q)));

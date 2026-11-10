@@ -127,7 +127,7 @@ function footer() {
     e.preventDefault();
     const msg = form.querySelector('.footer__msg');
     if (!form.email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; return; }
-    const body = encodeURIComponent(`Please subscribe ${form.email.value.trim()} to the Marina Byblos newsletter.`);
+    const body = encodeURIComponent(`Please subscribe ${form.email.value.trim()} to the Leyen Hotel newsletter.`);
     window.location.href = `mailto:reservation@marinabybloshotel.com?subject=Newsletter%20signup&body=${body}`;
     msg.textContent = 'Opening your email app to confirm…';
   });

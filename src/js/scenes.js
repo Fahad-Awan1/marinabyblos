@@ -17,7 +17,7 @@ export function initCollage() {
   gsap.matchMedia().add(BP, ({ conditions: { m } }) => {
     const travel = m ? 0.34 : 0.45;
     const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top top', end: m ? '+=110%' : '+=160%', pin, scrub: 0.6, anticipatePin: 1 } });
-    tl.fromTo(root, { backgroundColor: '#0d1719', color: '#f3eadb' }, { backgroundColor: '#f3eadb', color: '#111a1c', duration: 0.35, ease: 'none' }, 0)
+    tl.fromTo(root, { backgroundColor: '#261111', color: '#eae5dc' }, { backgroundColor: '#eae5dc', color: '#261111', duration: 0.35, ease: 'none' }, 0)
       .fromTo(root.querySelector('.collage__head'), { scale: 0.86 }, { scale: 1, duration: 0.5, ease: 'none' }, 0);
     tiles.forEach((t, i) => {
       const s = Number(t.dataset.speed);
