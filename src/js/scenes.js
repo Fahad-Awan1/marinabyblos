@@ -6,7 +6,8 @@ const BP = { d: '(min-width: 901px)', m: '(max-width: 900px)' };
 
 /*
  * Life on the Marina (Lando collage): the headline holds still while captioned
- * photos drift past at different depths and the night fades into sand.
+ * photos drift past at different depths in the side columns (never over the text)
+ * and the night fades into sand. Phones get a static grid under the headline.
  */
 export function initCollage() {
   const root = document.querySelector('[data-collage]');
@@ -14,16 +15,78 @@ export function initCollage() {
   const pin = root.querySelector('.collage__pin');
   const tiles = [...root.querySelectorAll('.tile')];
 
+  const night = { backgroundColor: '#261111', color: '#eae5dc' };
+  const day = { backgroundColor: '#eae5dc', color: '#261111' };
+
   gsap.matchMedia().add(BP, ({ conditions: { m } }) => {
-    const travel = m ? 0.34 : 0.45;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top top', end: m ? '+=110%' : '+=160%', pin, scrub: 0.6, anticipatePin: 1 } });
-    tl.fromTo(root, { backgroundColor: '#261111', color: '#eae5dc' }, { backgroundColor: '#eae5dc', color: '#261111', duration: 0.35, ease: 'none' }, 0)
+    if (m) return collagePhone(root, pin, tiles, night, day);
+    const travel = 0.45;
+    const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top top', end: '+=160%', pin, scrub: 0.6, anticipatePin: 1 } });
+    tl.fromTo(root, night, { ...day, duration: 0.35, ease: 'none' }, 0)
       .fromTo(root.querySelector('.collage__head'), { scale: 0.86 }, { scale: 1, duration: 0.5, ease: 'none' }, 0);
     tiles.forEach((t, i) => {
       const s = Number(t.dataset.speed);
       tl.fromTo(t, { y: () => innerHeight * travel * s, rotate: i % 2 ? 4 : -4 }, { y: () => -innerHeight * (travel + 0.06) * s, rotate: i % 2 ? -2 : 2, ease: 'none', duration: 1 }, 0);
     });
   });
+}
+
+/*
+ * Phone collage: the same pinned scene and corner photos as before, but there is no
+ * side room on a phone, so each photo is sized from the real space above the title
+ * and below the lede, and only drifts within that space (never over the text).
+ */
+const TOP_TILES = ['tile--1', 'tile--3'];
+const MAX_W = { 'tile--1': 0.34, 'tile--2': 0.28, 'tile--3': 0.42, 'tile--4': 0.30 };
+function collagePhone(root, pin, tiles, night, day) {
+  const head = root.querySelector('.collage__head');
+  const title = head.querySelector('.display');
+  const lede = head.querySelector('.collage__lede');
+  const shown = tiles.filter((t) => getComputedStyle(t).display !== 'none');
+  const isTop = (t) => TOP_TILES.some((k) => t.classList.contains(k));
+  const kind = (t) => Object.keys(MAX_W).find((k) => t.classList.contains(k));
+  const GAP = 14;
+  const DRIFT = 22;
+
+  const fit = () => {
+    const navH = document.querySelector('.nav')?.offsetHeight || 70;
+    const pinH = pin.clientHeight;
+    const titleTop = head.offsetTop + title.offsetTop;
+    const ledeBottom = head.offsetTop + lede.offsetTop + lede.offsetHeight;
+    shown.forEach((t) => {
+      const [aw, ah] = (t.querySelector('img').dataset.ar || '1/1').split('/').map(Number);
+      const cap = () => t.querySelector('figcaption').offsetHeight + 12;
+      const room = isTop(t) ? titleTop - navH - GAP * 2 : pinH - ledeBottom - GAP * 2 - DRIFT;
+      const size = () => Math.max(56, Math.min(innerWidth * MAX_W[kind(t)], ((room - cap()) * aw) / ah));
+      t.style.width = `${size()}px`;
+      t.style.width = `${size()}px`; // second pass: the caption may wrap at the new width
+      t.style.top = `${isTop(t) ? navH + GAP : ledeBottom + GAP}px`;
+      // a top photo that reaches down beside the eyebrow is narrowed so it stops short of it
+      const eb = head.querySelector('.eyebrow');
+      if (isTop(t) && navH + GAP + t.offsetHeight > head.offsetTop + eb.offsetTop - GAP / 2) {
+        const ebL = head.offsetLeft + eb.offsetLeft;
+        const ebR = ebL + eb.offsetWidth;
+        const w = kind(t) === 'tile--1' ? ebL - GAP - t.offsetLeft : t.offsetLeft + t.offsetWidth - ebR - GAP;
+        if (w < t.offsetWidth) t.style.width = `${Math.max(56, w)}px`;
+      }
+    });
+  };
+  fit();
+  ScrollTrigger.addEventListener('refreshInit', fit);
+
+  const tl = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top top', end: '+=110%', pin, scrub: 0.6, anticipatePin: 1 } });
+  tl.fromTo(root, night, { ...day, duration: 0.35, ease: 'none' }, 0)
+    .fromTo(head, { scale: 0.86 }, { scale: 1, duration: 0.5, ease: 'none' }, 0);
+  shown.forEach((t, i) => {
+    // top photos lift away from the title; bottom photos rise into place below the lede
+    const [from, to] = isTop(t) ? [0, -DRIFT] : [DRIFT, 0];
+    tl.fromTo(t, { y: from, rotate: i % 2 ? 4 : -4 }, { y: to, rotate: i % 2 ? -2 : 2, ease: 'none', duration: 1 }, 0);
+  });
+
+  return () => {
+    ScrollTrigger.removeEventListener('refreshInit', fit);
+    shown.forEach((t) => { t.style.width = ''; t.style.top = ''; });
+  };
 }
 
 /*

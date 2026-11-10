@@ -330,20 +330,20 @@ a:hover > .roll > span { transform: translateY(-100%); }
 /* ---------- collage ---------- */
 .collage { position: relative; background: var(--night); color: var(--sand); }
 .collage__pin { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; }
-.collage__head { position: relative; z-index: 3; max-width: 760px; text-align: center; display: grid; justify-items: center; gap: 24px; padding: 0 var(--gutter); }
+.collage__head { position: relative; z-index: 3; max-width: min(760px, 46vw); /* stays inside the clear centre band */ text-align: center; display: grid; justify-items: center; gap: 24px; padding: 0 var(--gutter); }
 .collage__head .display { font-size: clamp(3.6rem, 10vw, 12rem); }
-.collage__lede { max-width: 46ch; color: currentColor; opacity: .7; }
+.collage__lede { max-width: min(46ch, 36vw); color: currentColor; opacity: .7; }
 .tile { position: absolute; z-index: 2; will-change: transform; }
 .tile img { width: 100%; border-radius: 6px; object-fit: cover; aspect-ratio: inherit; }
 .tile figcaption { margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; display: flex; gap: 10px; }
 .tile figcaption span { font-weight: 500; opacity: .55; }
-/* outer columns carry the big tiles; the two small centre ones pass behind the headline */
-.tile--1 { left: 3vw; top: 6%; width: 17vw; }
-.tile--2 { left: 25vw; top: 84%; width: 10vw; }
-.tile--3 { right: 3vw; top: 4%; width: 21vw; }
-.tile--4 { right: 26vw; top: 88%; width: 11vw; }
-.tile--5 { left: 5vw; top: 66%; width: 13vw; }
-.tile--6 { right: 6vw; top: 62%; width: 13vw; }
+/* left column 3–25vw, right column 74–97vw; the headline band (~31–69vw) is never crossed */
+.tile--1 { left: 3vw; top: 6%; width: 15vw; }
+.tile--5 { left: 13vw; top: 56%; width: 12vw; }
+.tile--2 { left: 3vw; top: 86%; width: 14vw; }
+.tile--3 { right: 3vw; top: 4%; width: 20vw; }
+.tile--6 { right: 15vw; top: 54%; width: 11vw; }
+.tile--4 { right: 3vw; top: 82%; width: 11vw; }
 
 /* ---------- numbers ---------- */
 .numbers { display: grid; grid-template-columns: repeat(4, 1fr); padding: clamp(60px, 8vw, 120px) var(--gutter); gap: 0; background: var(--sand); }
@@ -591,8 +591,12 @@ a:hover > .roll > span { transform: translateY(-100%); }
   .hero__line--caps { white-space: normal; font-size: clamp(3.4rem, 17vw, 6rem); }
   .hero__row { flex-direction: column; align-items: flex-start; }
   .booking--bar { position: relative; left: auto; right: auto; bottom: auto; margin: 0 var(--gutter); }
+  /* collage: same corner layout as before; scenes.js sizes and places the photos around the headline */
+  .collage__head { max-width: 760px; }
+  .collage__lede { max-width: 46ch; }
   .tile--1 { width: 34vw; top: 6%; } .tile--3 { width: 42vw; top: 4%; } .tile--2 { width: 28vw; left: 8vw; top: 74%; }
   .tile--4 { width: 30vw; right: 6vw; top: 72%; } .tile--5, .tile--6 { display: none; }
+  .tile figcaption { flex-wrap: wrap; gap: 2px 8px; } /* captions wrap inside narrow photos instead of running off screen */
   .numbers { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .number:nth-child(3) { border-left: 0; padding-left: 0; }
   /* reel: same 3D card as desktop, sized for phones */
