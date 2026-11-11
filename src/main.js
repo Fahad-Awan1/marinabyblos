@@ -48,4 +48,8 @@ runLoader().then((info) => {
   heroIntro(info);
   startScroll();
   ScrollTrigger.refresh();
+  // the concierge chat loads on its own, after the page is up
+  const loadChat = () => import('./js/chat.js').then((c) => c.initChat());
+  if ('requestIdleCallback' in window) requestIdleCallback(loadChat, { timeout: 3000 });
+  else setTimeout(loadChat, 1500);
 });

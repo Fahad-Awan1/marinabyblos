@@ -8,7 +8,7 @@ const addDays = (d, n) => { const c = new Date(d); c.setDate(c.getDate() + n); r
 
 // TODO: confirm deep-link parameter names with RevChill. The base URL is the one
 // the current site uses; the extra query params are ignored if unsupported.
-function bookingUrl({ checkin, checkout, adults, children, rooms }) {
+export function bookingUrl({ checkin, checkout, adults, children, rooms }) {
   const q = new URLSearchParams({ checkin, checkout, adults, children, rooms });
   return `${ENGINE}?${q}`;
 }

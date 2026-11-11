@@ -42,6 +42,34 @@ Our own photos (the room shots from the Canva draft) live in `photos/` and are r
 After adding or changing an image in `index.html`, run `npm run images` to build/download its
 variants (it drives a local Chrome; set `CHROME=<path>` if it isn't found).
 
+## Concierge chat (Leyen): hard-coded demo, no API
+
+A floating "Ask Leyen" button opens a chat. It works **entirely in the browser with hard-coded answers**: no API, no
+server, no key, no cost. It is meant for demos. Leyen understands spelling slips and English, Roman Urdu, Hindi, Urdu and
+Arabic keywords, shows room and restaurant cards with photos (a card opens that place on the page), asks for dates and
+guests step by step and hands over a booking link with them filled in.
+
+- `src/js/chat/knowledge.js`: **the hotel facts** (rooms, prices, hours, dining, facilities, offers, contact, policies). Edit facts here.
+- `src/js/chat/brain.js`: **the answers**: about 66 intents (rooms, prices, dining, facilities, location, policies, offers, booking flow, small talk, complaints, "not published" topics...). Each intent lists its keywords and example sentences.
+- `src/js/chat/understand.js`: reads what the guest typed (spelling, languages, dates like "12-15 dec" or "tomorrow for 2 nights", guests like "family of 4").
+- `src/js/chat.js` + `src/styles/chat.css`: the widget (lazy-loaded after the intro).
+
+Anything the hotel has not published (taxes, cancellation, breakfast included, airport transfer, ...) gets an honest
+"I don't have that, please ask the team" with the phone/WhatsApp links, never a guess.
+
+```bash
+npm run test:chat    # ~1500 checks: every intent answers its example sentences, dates/guests parsing, whole conversations
+npm run audit:chat   # checks nothing on the site is missing from the chatbot's facts
+```
+
+**Adding a question/answer:** add an `intent(id, [keywords], [example sentences], reply)` in `brain.js`, then run `npm run test:chat`.
+
+**Plugging in a real AI later:** `respond(text, memory)` in `brain.js` is the only thing to replace. The widget calls it once
+(see `ask()` in `src/js/chat.js`); an API version just has to return the same `{ events, chips }` shape.
+
+Not possible without RevChill's API: **live availability and room-specific booking links** (see the TODO in
+`src/js/booking.js`). The chat hands over the normal booking link with dates and guests filled in.
+
 ## Before launch
 
 - Reviews are guest quotes from the Canva draft; add each one's source (Google / Tripadvisor) when known.
