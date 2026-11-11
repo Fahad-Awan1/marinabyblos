@@ -69,7 +69,7 @@ export function runLoader() {
       swapped = true;
       gsap.timeline()
         .to(word, { yPercent: -110, duration: 0.45, ease: 'power3.in' })
-        .add(() => { word.textContent = 'check out as a friend'; })
+        .add(() => { word.textContent = 'Rooted Alive'; })
         .fromTo(word, { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: 'expo.out' });
     }
   };

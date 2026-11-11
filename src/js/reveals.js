@@ -32,7 +32,7 @@ function textReveals() {
   });
 }
 
-// Statement: words light up as you scroll; the hand-drawn loop draws around "friend".
+// Statement: words light up as you scroll; the hand-drawn loop draws around "Alive".
 function statement() {
   const el = document.querySelector('[data-scrub-words]');
   if (!el) return;
