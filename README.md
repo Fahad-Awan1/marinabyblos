@@ -18,7 +18,7 @@ paths return 404 locally instead of silently showing the home page.
 - `index.html`: all page content and markup (SEO meta + Hotel JSON-LD)
 - `src/styles/main.css`: design tokens (Leyen brand palette: Soil, Limestone, Ember, Terracotta, Sand…) and section styles
 - `src/main.js`: boot order (pinned scenes are created in page order, nav last)
-- `src/js/loader.js`: sunset loader (rising sun + rolling counter, sun opens into the hero)
+- `src/js/intro.js`: "coming soon" intro (torch finds the door, it opens on the new lobby photos), shown once per visit, then a slim reminder bar
 - `src/js/hero.js`: letter-convergence title, video tucks into a rounded card on scroll
 - `src/js/scenes.js`: pinned scenes: neighbourhood collage, 3D showreel, rooms, dining fan
 - `src/js/story.js`: facilities chapters (circle wipes, chapter counter, dash ticker)

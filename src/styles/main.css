@@ -168,29 +168,6 @@ html.lenis, html.lenis body { height: auto; }
 .topo--soft { opacity: .05; }
 @keyframes drift { from { transform: translate3d(-1.5%, -1%, 0) rotate(-1deg); } to { transform: translate3d(1.5%, 1%, 0) rotate(1deg); } }
 
-/* ---------- loader ---------- */
-.loader {
-  --r: 0px; --x: 50%; --y: 50%;
-  position: fixed; inset: 0; z-index: 100; background: var(--night); color: var(--sand);
-}
-/* the reveal window is only applied once it opens (a closed radial mask still leaves a 1px hole) */
-.loader.is-revealing {
-  -webkit-mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
-          mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
-}
-.is-returning .loader { display: none; }
-.loader__brand { position: absolute; top: var(--gutter); left: var(--gutter); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-n); }
-.loader__brand span { color: var(--sun); }
-.loader__coords { position: absolute; left: var(--gutter); bottom: var(--gutter); font-size: 12px; letter-spacing: .24em; color: var(--muted-n); }
-.loader__scene { position: absolute; left: 50%; top: 46%; width: min(560px, 76vw); height: 280px; transform: translate(-50%, -50%); }
-/* the Leyen mark as the loader symbol (JS owns the transforms of its parts) */
-.loader__mark { position: absolute; left: 50%; top: 50%; height: 100%; width: auto; transform: translate(-50%, -50%); overflow: visible; filter: drop-shadow(0px 0px 24px rgba(228, 85, 64, 0.3)); }
-.loader__rays { fill: none; stroke: var(--sand); stroke-width: 40; } /* same two colours as the nav mark: cream + Ember dome */
-.loader__dome { fill: var(--sun); }
-.loader__horizon, .loader__water { fill: var(--sand); }
-.loader__word { position: absolute; left: 0; right: 0; top: calc(46% + 196px); text-align: center; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.3rem, 2.4vw, 2rem); overflow: hidden; }
-.loader__word span { display: inline-block; }
-.loader__count { position: absolute; right: var(--gutter); bottom: calc(var(--gutter) - 10px); font-family: var(--cond); font-weight: 600; font-size: clamp(4rem, 11vw, 9rem); }
 
 /* ---------- cursor + ticker ---------- */
 .cursor { position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; display: none; }
@@ -663,6 +640,5 @@ a:hover > .roll > span { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js [data-reveal], .js [data-converge], .js [data-hero-serif], .js [data-hero-fade], .js [data-hero-booking] { visibility: visible; }
-  .loader { display: none; }
   .curve::before { transform: translateY(-100%) scaleY(0); }
 }

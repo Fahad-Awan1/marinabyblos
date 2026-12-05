@@ -1,7 +1,7 @@
 // Styles + fonts are linked from index.html <head> so they block render (no unstyled flash).
 import { ScrollTrigger, finePointer, reduceMotion } from './js/gsap.js';
 import { initSmooth, stopScroll, startScroll } from './js/smooth.js';
-import { runLoader } from './js/loader.js';
+import { runIntro } from './js/intro.js';
 import { prepareHero, heroIntro } from './js/hero.js';
 import { initNav } from './js/nav.js';
 import { initCursor } from './js/cursor.js';
@@ -44,7 +44,7 @@ if (finePointer && !reduceMotion && window.innerWidth > 900) {
   else setTimeout(load, 1200);
 }
 
-runLoader().then((info) => {
+runIntro().then((info) => {
   heroIntro(info);
   startScroll();
   ScrollTrigger.refresh();
