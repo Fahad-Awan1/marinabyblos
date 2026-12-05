@@ -18,36 +18,52 @@ const IMG = (n) => `/img/lobby-new-${n}.jpg`;   // 1 reception, 2 lounge, 3 shel
 const W = 1280, H = 853;                          // the photos' size; the sketch is drawn in these units
 
 const SKETCH = `
-  <defs><filter id="iu-rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
-  <g filter="url(#iu-rough)" class="iu-lines">
-    <path class="ln" d="M610 652 L688 330 M662 658 L738 336"/>
-    <path class="ln" d="M621 607 L671 613 M633 559 L683 565 M645 510 L695 516 M657 462 L707 468 M668 413 L718 419 M680 365 L730 371"/>
-    <circle class="ln" cx="716" cy="318" r="13"/>
-    <path class="ln" d="M714 331 L706 388 M706 388 L684 413 M706 388 L718 419 M712 345 L748 300 M748 300 L758 284 M711 350 L690 372"/>
-    <path class="ln em" d="M736 286 L776 262 M752 270 L770 246 M760 292 L790 290"/>
-    <circle class="ln" cx="902" cy="398" r="13"/>
-    <path class="ln" d="M901 411 L898 474 M898 474 L884 544 M898 474 L914 544 M900 428 L946 462 M900 434 L962 420"/>
-    <path class="ln" d="M928 528 L1006 306"/>
-    <path class="ln" d="M984 296 L1032 314" style="stroke-width:9"/>
-    <path class="ln em" d="M1040 318 C1060 360 1030 400 1052 440 C1066 470 1040 500 1060 530"/>
-    <path class="ln fillb" d="M944 548 L978 548 L973 580 L949 580 Z"/><path class="ln" d="M944 548 Q961 526 978 548"/>
-    <path class="ln" d="M958 214 L1196 214 M958 214 L972 206 M958 214 L972 222 M1196 214 L1182 206 M1196 214 L1182 222"/>
-    <circle class="ln" cx="352" cy="556" r="14"/>
-    <path class="ln" d="M351 570 L348 640 M348 640 L330 704 M348 640 L366 704 M350 590 L382 578 M350 596 L318 584"/>
-    <path class="ln fillb" d="M236 560 L452 590 L450 602 L234 572 Z"/>
-    <path class="ln" d="M520 0 L520 160 M492 192 Q520 150 548 192 Z"/>
-    <path class="ln em" d="M520 206 L520 228 M494 200 L480 214 M546 200 L560 214"/>
-    <path class="ln" d="M70 318 L134 280 L198 318"/>
-    <path class="ln fillb" d="M44 318 L224 318 L224 392 L44 392 Z"/>
-  </g>
-  <g class="iu-words">
-    <text class="hand-sm" x="1048" y="200">4.2 m</text>
-    <text class="hand-sm" x="56" y="346">under</text><text class="hand-sm" x="56" y="374">construction</text>
+  <g class="iu-lines">
+    <!-- track lights and a pendant -->
+    <path class="ln" d="M290 86 L740 58"/>
+    <path class="ln" d="M380 81 L380 92 M520 72 L520 83 M660 63 L660 74"/>
+    <path class="ln pf" d="M370 92 L390 92 L395 120 L365 120 Z"/><path class="ln pf" d="M510 83 L530 83 L535 111 L505 111 Z"/><path class="ln pf" d="M650 74 L670 74 L675 102 L645 102 Z"/>
+    <path class="ln" d="M862 0 L862 128"/><path class="ln pf" d="M842 158 Q862 120 882 158 Z"/><path class="ln" d="M856 158 Q862 168 868 158"/>
+    <!-- the painter on an A-frame ladder, rolling the wall -->
+    <path class="ln" d="M528 702 L566 434 M548 702 L584 434 M614 702 L584 434 M560 434 L590 434"/>
+    <path class="ln" d="M535 655 L555 655 M541 610 L561 610 M547 565 L567 565 M553 520 L573 520 M559 476 L579 476"/>
+    <path class="ln pf" d="M565 434 L567 372 L591 372 L594 434 Z"/>
+    <path class="ln" d="M579 386 L579 434"/>
+    <path class="ln pf" d="M561 375 L559 320 Q576 307 594 320 L595 375 Z"/>
+    <circle class="ln pf" cx="577" cy="293" r="15"/>
+    <path class="ln pf" d="M561 291 Q577 264 594 291 Z"/><path class="ln" d="M556 292 L599 292"/>
+    <path class="ln" d="M565 325 L549 270 M549 270 L541 246 M593 325 L603 358"/>
+    <path class="ln pf" d="M520 238 L556 226 L561 240 L525 252 Z"/>
+    <!-- a worker carrying a plank -->
+    <path class="ln pf" d="M150 602 L330 552 L334 565 L154 615 Z"/>
+    <circle class="ln pf" cx="236" cy="562" r="15"/>
+    <path class="ln pf" d="M220 560 Q236 533 253 560 Z"/><path class="ln" d="M215 561 L258 561"/>
+    <path class="ln pf" d="M222 582 L220 642 L252 642 L250 582 Q236 574 222 582 Z"/>
+    <path class="ln pf" d="M221 642 L207 714 L222 716 L236 664 L247 716 L263 714 L252 642 Z"/>
+    <path class="ln" d="M206 716 L194 718 M263 716 L276 718 M226 592 L214 612 M248 590 L272 578"/>
+    <!-- a barricade and a paint tin -->
+    <path class="ln pf" d="M640 652 L800 652 L800 702 L640 702 Z"/>
+    <path class="ln" d="M662 652 L690 702 M702 652 L730 702 M742 652 L770 702 M782 652 L800 684"/>
+    <path class="ln" d="M652 702 L632 772 M652 702 L674 772 M788 702 L768 772 M788 702 L810 772"/>
+    <path class="ln pf" d="M832 732 L872 732 L868 774 L836 774 Z"/><path class="ln" d="M832 732 Q852 710 872 732 M842 732 L842 746"/>
+    <!-- a guest with a suitcase, heading for reception -->
+    <circle class="ln pf" cx="1010" cy="652" r="15"/>
+    <path class="ln pf" d="M996 672 L992 738 L1028 738 L1024 672 Q1010 664 996 672 Z"/>
+    <path class="ln pf" d="M993 738 L982 802 L997 804 L1010 756 L1024 804 L1040 802 L1027 738 Z"/>
+    <path class="ln" d="M980 804 L968 806 M1040 804 L1052 806 M998 684 L986 716 M1024 684 L1050 732"/>
+    <path class="ln pf" d="M1046 732 L1090 732 L1090 792 L1046 792 Z"/>
+    <path class="ln" d="M1060 732 L1060 714 L1076 714 L1076 732 M1068 744 L1068 780"/>
+    <circle class="ln pf" cx="1054" cy="798" r="5"/><circle class="ln pf" cx="1082" cy="798" r="5"/>
   </g>
   <g class="iu-handline">
-    <text class="hand-big" x="560" y="112">something beautiful</text>
-    <text class="hand-big hand-em" x="610" y="166">is being made</text>
-    <path class="ln em" d="M606 182 C700 172 790 190 905 176"/>
+    <text class="hand-big" x="944" y="160">coming</text>
+    <text class="hand-big" x="994" y="232">soon</text>
+    <path class="ln" d="M916 258 C1010 250 1110 262 1232 252"/>
+    <text class="hand-sm" x="962" y="298">something beautiful</text>
+    <text class="hand-sm" x="984" y="330">is being made</text>
+    <path class="ln" d="M972 352 L972 382 M1150 352 L1150 382"/>
+    <path class="ln pf" d="M926 382 L1196 382 L1196 434 L926 434 Z"/>
+    <text class="hand-xs" x="948" y="417">under construction</text>
   </g>`;
 
 // polaroids: crops of the hotel's own photos; m = position on phones
@@ -62,7 +78,40 @@ const POLS = [
 
 const markup = () => `
   <div class="iu-box iu-s1">
-    <img class="iu-gray" src="${IMG(1)}" alt="">
+    <svg class="iu-room" viewBox="0 0 1280 853" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="iu-back" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ece8e1"/><stop offset=".45" stop-color="#e6e1d9"/><stop offset="1" stop-color="#d9d3ca"/></linearGradient>
+        <linearGradient id="iu-left" x1="0" x2="1"><stop offset="0" stop-color="#cfc9bf"/><stop offset="1" stop-color="#dcd6cd"/></linearGradient>
+        <linearGradient id="iu-ceil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9a49c"/><stop offset="1" stop-color="#c3beb6"/></linearGradient>
+        <linearGradient id="iu-floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9c4bb"/><stop offset="1" stop-color="#b3ada4"/></linearGradient>
+        <linearGradient id="iu-sun" x1="0" x2="1"><stop offset="0" stop-color="#fffdf8" stop-opacity=".75"/><stop offset="1" stop-color="#fffdf8" stop-opacity="0"/></linearGradient>
+        <filter id="iu-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .33  0 0 0 0 .3  0 0 0 .22 0"/></filter>
+        <filter id="iu-blur"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <polygon points="0,0 1280,0 1250,140 230,140" fill="url(#iu-ceil)"/>
+      <polygon points="230,140 1250,140 1250,600 230,600" fill="url(#iu-back)"/>
+      <polygon points="0,0 230,140 230,600 0,853" fill="url(#iu-left)"/>
+      <polygon points="1280,0 1250,140 1250,600 1280,853" fill="#cfc9c0"/>
+      <polygon points="230,600 1250,600 1280,853 0,853" fill="url(#iu-floor)"/>
+      <!-- exposed ducts and conduit on the raw ceiling -->
+      <g stroke="#8f8a82" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75">
+        <path d="M20 30 L300 128"/><path d="M120 6 L420 118"/><path d="M380 40 L1180 40" stroke-width="12" stroke="#9b968e"/>
+        <path d="M940 0 L1060 132" stroke-width="5"/>
+      </g>
+      <!-- two tall windows on the left wall, daylight on the floor -->
+      <polygon points="40,86 150,148 150,520 40,590" fill="#f8f6f1"/><polygon points="40,86 150,148 150,520 40,590" fill="none" stroke="#b7b1a8" stroke-width="5"/>
+      <path d="M95 117 L95 555" stroke="#b7b1a8" stroke-width="3"/>
+      <polygon points="178,164 218,186 218,476 178,500" fill="#f8f6f1" stroke="#b7b1a8" stroke-width="4"/>
+      <polygon points="90,700 520,640 760,700 230,820" fill="url(#iu-sun)" filter="url(#iu-blur)" opacity=".8"/>
+      <polygon points="300,610 640,604 800,640 420,672" fill="url(#iu-sun)" filter="url(#iu-blur)" opacity=".5"/>
+      <!-- an opening in the back wall, like the reference -->
+      <polygon points="300,300 420,300 420,600 300,600" fill="#c2bcb3"/><polygon points="300,300 420,300 420,322 300,322" fill="#b0aaa1"/>
+      <!-- corner shading -->
+      <path d="M230 140 L230 600 M1250 140 L1250 600" stroke="#bdb7ae" stroke-width="3"/>
+      <path d="M230 600 L1250 600" stroke="#b7b1a8" stroke-width="4"/>
+      <polygon points="230,140 1250,140 1250,190 230,190" fill="#000" opacity=".04"/>
+      <rect width="1280" height="853" filter="url(#iu-grain)"/>
+    </svg>
     <img class="iu-color" src="${IMG(1)}" alt="">
     <div class="iu-shade"></div>
     <svg class="iu-sketch" viewBox="0 0 ${W} ${H}" aria-hidden="true">${SKETCH}</svg>
@@ -111,6 +160,7 @@ export function runIntro() {
   }
   el.innerHTML = markup();
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
+  const room = $('.iu-room'), sketch = $('.iu-sketch');
   const s1 = $('.iu-s1'), s2 = $('.iu-s2'), color = $('.iu-color'), handline = $('.iu-handline');
   const polEls = $$('.iu-pol');
 
@@ -121,12 +171,22 @@ export function runIntro() {
     Object.assign(box.style, { width: `${w}px`, height: `${h}px`, left: `${x}px`, top: `${y}px` });
     return { s, x, y };
   };
-  let g1;
+  let g1, gk;
   const layout = () => {
     const small = innerWidth < 700;
-    g1 = place(s1, small ? 790 : 640, 430);
+    g1 = place(s1, small ? 700 : 640, 430);
+    // the drawing fits whole on wide screens (nothing cut at the top or bottom); the empty room fills the screen behind it
+    if (small) {
+      gk = g1;
+      room.removeAttribute('style'); sketch.removeAttribute('style');
+    } else {
+      const s = Math.min(innerWidth / W, innerHeight / H), x = (innerWidth - W * s) / 2, y = (innerHeight - H * s) / 2;
+      gk = { s, x, y };
+      Object.assign(room.style, { left: `${-g1.x}px`, top: `${-g1.y}px`, width: `${innerWidth}px`, height: `${innerHeight}px` });
+      Object.assign(sketch.style, { left: `${x - g1.x}px`, top: `${y - g1.y}px`, width: `${W * s}px`, height: `${H * s}px` });
+    }
     const g2 = place(s2, 640, small ? 620 : 560);
-    handline.setAttribute('transform', small ? 'translate(170 140) scale(.78)' : '');
+    handline.setAttribute('transform', small ? 'translate(0 40) scale(.7)' : 'translate(-20 40)');
     const sx = g2.x + 690 * g2.s, sy = g2.y + 640 * g2.s;   // the spotlight on the cream chairs
     el.style.setProperty('--sx', `${sx}px`); el.style.setProperty('--sy', `${sy}px`);
     el.style.setProperty('--sr', `${Math.max(innerWidth, innerHeight) * (small ? .55 : .42)}px`);
@@ -152,15 +212,17 @@ export function runIntro() {
 
   // lines draw themselves
   const lines = $$('.iu-lines .ln, .iu-handline .ln, .iu-sub path');
+  const paper = $$('.iu-sketch .pf');
   lines.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
   const words = $$('.iu-sketch text');
 
-  const rx = g1.x + 1008 * g1.s, ry = g1.y + 305 * g1.s;   // the roller's tip: the colour spreads from here
+  const rx = gk.x + 540 * gk.s, ry = gk.y + 240 * gk.s;   // the roller's tip: the colour spreads from here
   const reach = Math.hypot(Math.max(rx, innerWidth - rx), Math.max(ry, innerHeight - ry));
   const O = $$('.iu-h1 .o');
 
   gsap.set(color, { clipPath: `circle(0px at ${rx}px ${ry}px)` });
   gsap.set(words, { clipPath: 'inset(0 100% 0 0)' });
+  gsap.set(paper, { fillOpacity: 0 });
   gsap.set(s2, { scale: 1.06 });
   gsap.set('.iu-h1 .c', { yPercent: 115 });
   gsap.set(O, { rotate: (i) => (i ? 180 : 0) });
@@ -182,7 +244,8 @@ export function runIntro() {
     .to('.iu-drape--r', { clipPath: 'polygon(85% 0%, 100% 0%, 100% 100%, 87% 100%, 95% 52%)', '--fold': '22px', duration: 1.7, ease: 'expo.inOut' }, 'open')
     .to('.iu-pelmet', { yPercent: -100, duration: 1, ease: 'power3.in' }, 'open+=1.2')
     .to('.iu-curtain', { autoAlpha: 0, duration: .6 }, 'open+=1.7')
-    .to($$('.iu-lines .ln'), { strokeDashoffset: 0, duration: .9, stagger: .07, ease: 'power2.inOut' }, 'open+=.9')
+    .to($$('.iu-lines .ln'), { strokeDashoffset: 0, duration: .8, stagger: .045, ease: 'power2.inOut' }, 'open+=.9')
+    .to(paper, { fillOpacity: 1, duration: .5, stagger: .045 }, 'open+=1.3')
     .to(words, { clipPath: 'inset(0 0% 0 0)', duration: .8, stagger: .25, ease: 'power2.inOut' }, 'open+=1.3')
     .to('.iu-handline .ln', { strokeDashoffset: 0, duration: .6 }, 'open+=2.1')
     .addLabel('paint', 'open+=3.5')

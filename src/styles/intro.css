@@ -14,17 +14,16 @@ html:not(.js) .intro, .is-returning .intro { display: none; }
 /* scene 1: the lobby being made */
 .iu-box { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
 .iu-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.iu-s1 .iu-gray { filter: grayscale(1) contrast(1.05) brightness(.5); }
+.iu-room { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .iu-s1 .iu-color { clip-path: circle(0 at 0 0); filter: brightness(.82) saturate(1.1); }
-.iu-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 7, 7, .55), transparent 35%, transparent 70%, rgba(18, 7, 7, .6)); }
+.iu-shade { display: none; }
 .iu-sketch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.iu-sketch .ln { fill: none; stroke: var(--limestone); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.iu-sketch .ln.em { stroke: var(--ember); }
-.iu-sketch .fillb { fill: none; }
-.iu-sketch text { font-family: var(--hand); fill: var(--sand); }
-.iu-sketch .hand-big { font-size: 58px; font-weight: 700; }
-.iu-sketch .hand-sm { font-size: 30px; font-weight: 500; }
-.iu-sketch .hand-em { fill: var(--ember); }
+.iu-sketch .ln { fill: none; stroke: #6b2616; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.iu-sketch .pf { fill: #f1ebe1; }
+.iu-sketch text { font-family: var(--hand); fill: #6b2616; }
+.iu-sketch .hand-big { font-size: 84px; font-weight: 700; }
+.iu-sketch .hand-sm { font-size: 31px; font-weight: 600; }
+.iu-sketch .hand-xs { font-size: 25px; font-weight: 600; }
 
 /* scene 2: the spotlight */
 .iu-s2 { opacity: 0; }
