@@ -27,33 +27,26 @@ console.log(`${todo.length} variants to download`);
 if (!todo.length) process.exit(0);
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
-const page = await browser.newPage();
-await page.goto('about:blank');
-
 let done = 0;
 let failed = 0;
 const queue = [...todo];
 async function worker() {
+  // open each image as a page of its own: fetch() from about:blank is refused by CORS on some networks
+  const page = await browser.newPage();
   while (queue.length) {
     const v = queue.shift();
     const url = remoteUrl(v.id, v.w, v.h, v.q);
     // Wix renders a new size on first request, so give each a few tries
-    let b64 = null;
-    for (let attempt = 0; attempt < 4 && !b64; attempt++) {
-      b64 = await page.evaluate(async (u) => {
-        try {
-          const r = await fetch(u, { headers: { Accept: 'image/avif' } });
-          if (!r.ok) return null;
-          const buf = new Uint8Array(await r.arrayBuffer());
-          let s = '';
-          for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-          return btoa(s);
-        } catch { return null; }
-      }, url);
-      if (!b64) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    let buf = null;
+    for (let attempt = 0; attempt < 4 && !buf; attempt++) {
+      try {
+        const r = await page.goto(url, { timeout: 30000 });
+        if (r && r.ok()) buf = await r.buffer();
+      } catch (e) { if (attempt === 3) console.warn("   ", e.message); }
+      if (!buf) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
     }
-    if (b64) {
-      fs.writeFileSync(new URL(localName(v.id, v.w, v.h, v.q), outDir), Buffer.from(b64, 'base64'));
+    if (buf) {
+      fs.writeFileSync(new URL(localName(v.id, v.w, v.h, v.q), outDir), buf);
       done++;
     } else {
       failed++;

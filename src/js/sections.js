@@ -104,7 +104,7 @@ function plan() {
 function footer() {
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   const word = document.querySelector('.footer__word');
-  if (word) {
+  if (word && word.textContent.trim()) {
     // size the wordmark so it spans the footer edge to edge at any viewport width
     const fit = () => {
       word.style.fontSize = '100px';
@@ -117,7 +117,7 @@ function footer() {
     document.fonts?.ready.then(fit);
     addEventListener('resize', fit);
   }
-  if (word && !reduceMotion) {
+  if (word && word.textContent.trim() && !reduceMotion) {
     const chars = new SplitText(word, { type: 'chars', mask: 'chars' }).chars;
     gsap.from(chars, { yPercent: 110, rotate: 8, duration: 1.6, stagger: 0.035, ease: 'expo.out', scrollTrigger: { trigger: word, start: 'top 95%' } });
   }
@@ -127,7 +127,7 @@ function footer() {
     e.preventDefault();
     const msg = form.querySelector('.footer__msg');
     if (!form.email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; return; }
-    const body = encodeURIComponent(`Please subscribe ${form.email.value.trim()} to the Leyen Hotel newsletter.`);
+    const body = encodeURIComponent(`Please subscribe ${form.email.value.trim()} to the Marina Byblos Hotel newsletter.`);
     window.location.href = `mailto:reservation@marinabybloshotel.com?subject=Newsletter%20signup&body=${body}`;
     msg.textContent = 'Opening your email app to confirm…';
   });

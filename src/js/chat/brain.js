@@ -1,4 +1,4 @@
-// Leven's brain: hard-coded answers, NO API. Every reply is written here from the hotel facts in knowledge.js.
+// The concierge chat's brain: hard-coded answers, NO API. Every reply is written here from the hotel facts in knowledge.js.
 //
 //   respond(text, memory, now) -> { intent, events, chips, mem }
 //
@@ -134,7 +134,7 @@ const intent = (id, words, examples, reply, opts = {}) => INTENTS.push({ id, wor
 /* small talk */
 intent('greeting', ['hi', 'hello', 'hey', 'hii', 'hiya', 'good morning', 'good afternoon', 'good evening', 'salam', 'salaam', 'assalam o alaikum', 'assalamualaikum', 'assalam alaikum', 'aoa', 'namaste', 'namaskar', 'marhaba', 'hola', 'greetings', 'anyone there', 'are you there', 'مرحبا', 'السلام عليكم', 'اهلا', 'नमस्ते', 'हेलो', 'ہیلو', 'السلام علیکم', 'سلام'],
   ['hi', 'hello there', 'assalam o alaikum', 'good morning', 'marhaba', 'नमस्ते', 'are you there'],
-  (c) => ({ text: LOCAL.greeting[c.lang] || `Hello and welcome to Leyen Hotel! I'm Leven, your virtual concierge. I can show you our rooms, tell you about dining, the pool and spa, or help you start a booking. What would you like to know?`, chips: CHIPS.main }), { mult: 0.5 });
+  (c) => ({ text: LOCAL.greeting[c.lang] || `Hello and welcome to Marina Byblos Hotel! I'm your virtual concierge. I can show you our rooms, tell you about dining, the pool and spa, or help you start a booking. What would you like to know?`, chips: CHIPS.main }), { mult: 0.5 });
 intent('howareyou', ['how are you', 'how r u', 'how are u', 'how do you do', 'whats up', 'wassup', 'kaise ho', 'kese ho', 'kaisa hai', 'aap kaise hain', 'ap kaise hain', 'kaise hain aap', 'كيف حالك', 'आप कैसे हैं', 'کیسے ہو', 'آپ کیسے ہیں'],
   ['how are you', 'kaise ho', 'aap kaise hain', 'how are you doing today'],
   (c) => ({ text: LOCAL.howareyou[c.lang] || `I'm very well, thank you for asking! How can I help you today?`, chips: CHIPS.main }), { mult: 0.9 });
@@ -143,10 +143,10 @@ intent('thanks', ['thanks', 'thank you', 'thank u', 'thankyou', 'thx', 'ty', 'ch
   (c) => ({ text: LOCAL.thanks[c.lang] || `You're most welcome! Is there anything else I can help you with?`, chips: CHIPS.main }), { mult: 0.8 });
 intent('bye', ['bye', 'goodbye', 'good bye', 'see you', 'see ya', 'take care', 'allah hafiz', 'khuda hafiz', 'khudahafiz', 'alvida', 'ma salama', 'thats all', 'nothing else', 'no more questions', 'talk later', 'good night', 'مع السلامة', 'अलविदा', 'خدا حافظ'],
   ['bye', 'goodbye', 'allah hafiz', "that's all", 'مع السلامة'],
-  (c) => ({ text: LOCAL.bye[c.lang] || `Thank you for visiting Leyen Hotel. We look forward to welcoming you to Dubai Marina!`, chips: CHIPS.main }), { mult: 0.8 });
-intent('whoami', ['who are you', 'what are you', 'your name', 'whats your name', 'what is your name', 'are you a bot', 'are you a robot', 'are you human', 'are you real', 'are you ai', 'are you an ai', 'are you a person', 'is this a bot', 'aap kaun', 'tum kon', 'tum kaun ho', 'ap kon hain', 'who is leyen', 'who is leven', 'who am i talking to', 'who am i chatting with'],
+  (c) => ({ text: LOCAL.bye[c.lang] || `Thank you for visiting Marina Byblos Hotel. We look forward to welcoming you to Dubai Marina!`, chips: CHIPS.main }), { mult: 0.8 });
+intent('whoami', ['who are you', 'what are you', 'your name', 'whats your name', 'what is your name', 'are you a bot', 'are you a robot', 'are you human', 'are you real', 'are you ai', 'are you an ai', 'are you a person', 'is this a bot', 'aap kaun', 'tum kon', 'tum kaun ho', 'ap kon hain', 'who am i talking to', 'who am i chatting with'],
   ['who are you', "what's your name", 'are you a bot', 'are you human', 'tum kaun ho'],
-  () => ({ text: `I'm Leven, the virtual concierge of Leyen Hotel in Dubai Marina. I can help with rooms, dining, facilities, offers and starting a booking, and for anything I don't know I'll point you to our team.`, chips: CHIPS.main }), { mult: 1.2 });
+  () => ({ text: `I'm the virtual concierge of Marina Byblos Hotel in Dubai Marina. I can help with rooms, dining, facilities, offers and starting a booking, and for anything I don't know I'll point you to our team.`, chips: CHIPS.main }), { mult: 1.2 });
 intent('help', ['help', 'help me', 'what can you do', 'what do you do', 'how can you help', 'options', 'menu please', 'main menu', 'start', 'start over', 'madad', 'madad chahiye', 'kya kar sakte ho', 'kya kar sakti ho', 'مساعدة', 'मदद', 'مدد'],
   ['help', 'what can you do', 'main menu', 'madad chahiye', 'how can you help me'],
   () => ({ text: `Happy to help. I can:\n- show you our **rooms** and prices\n- tell you about **restaurants, bars** and room service\n- explain the **pool, spa, gym** and other facilities\n- share our **location**, what is nearby and how to reach us\n- tell you about **offers** and the loyalty club\n- prepare your **booking** link with your dates and guests\n\nWhat would you like to know?`, chips: CHIPS.main }), { mult: 0.9 });
@@ -158,7 +158,7 @@ intent('abuse', ['stupid', 'idiot', 'useless', 'dumb', 'shut up', 'fuck', 'shit'
   () => ({ text: `I'm sorry I wasn't helpful. I'd like to get this right: tell me what you need, or speak to our team directly. ${TEAM}`, chips: CHIPS.main }), { mult: 1.5 });
 
 /* the hotel */
-intent('about', ['about the hotel', 'about hotel', 'about leyen', 'about leven', 'tell me about the hotel', 'tell me about leyen', 'tell me about leven', 'hotel overview', 'hotel info', 'hotel information', 'overview', 'what is leyen', 'star hotel', '4 star', 'four star', 'how many stars', 'star rating', 'introduce', 'describe the hotel', 'hotel ke bare mein', 'hotel ki maloomat', 'hotel kaisa hai'],
+intent('about', ['about the hotel', 'about hotel', 'about leyen', 'about leven', 'tell me about the hotel', 'tell me about leyen', 'tell me about leven', 'what is leven', 'hotel overview', 'hotel info', 'hotel information', 'overview', 'what is leyen', 'star hotel', '4 star', 'four star', 'how many stars', 'star rating', 'introduce', 'describe the hotel', 'hotel ke bare mein', 'hotel ki maloomat', 'hotel kaisa hai'],
   ['tell me about the hotel', 'hotel overview', 'what is leyen', 'how many stars is it', 'hotel ke bare mein batao'],
   () => ({ text: `${HOTEL.intro}\n\nIt sits steps from Jumeirah Beach and The Walk at JBR, with a rooftop pool, Infinity Spa, five restaurants and bars, and a 24-hour front desk and concierge.\n\nWould you like to see the rooms?`, offer: 'rooms', chips: CHIPS.main }));
 intent('byblos', ['byblos', 'marina byblos', 'marina by blos', 'is this marina byblos', 'formerly', 'old name', 'renamed', 'rebrand', 'marinabyblos', 'new name'],
@@ -352,7 +352,7 @@ intent('offers', ['offer', 'offers', 'deal', 'deals', 'discount', 'discounts', '
   () => ({ text: `Current offers:\n${OFFERS.map((o) => `- **${o.name}**`).join('\n')}\n\nSee the details on the [offers page](${LINKS.offers}). You can enter a promotional code on the booking page. ${ASK('the terms of each offer')}`, chips: ['Loyalty club', 'Show me your rooms', 'Book a stay'] }), { mult: 1.1 });
 intent('loyalty', ['loyalty', 'member', 'members', 'membership', 'join', 'sign up', 'signup', 'register', 'ten percent', 'points', 'rewards', 'loyalty club', 'mbh', 'member login', '10 percent', 'login', 'log in', 'account'],
   ['tell me about the loyalty club', 'how do i become a member', 'member discount', '10 percent discount for members'],
-  () => ({ text: `The **Leyen Loyalty Club** is free to join. Members save **10%** the moment they join and get member rates every time they book direct.\n\n[Join for free](${LINKS.loyalty})`, chips: ['Any offers?', 'Show me your rooms', 'Book a stay'] }), { mult: 1.2 });
+  () => ({ text: `The **Marina Byblos Loyalty Club** is free to join. Members save **10%** the moment they join and get member rates every time they book direct.\n\n[Join for free](${LINKS.loyalty})`, chips: ['Any offers?', 'Show me your rooms', 'Book a stay'] }), { mult: 1.2 });
 intent('contact', ['contact', 'phone', 'call', 'call you', 'number', 'phone number', 'email', 'e-mail', 'whatsapp', 'whats app', 'reach', 'reach you', 'talk to someone', 'speak to someone', 'speak to a human', 'human', 'agent', 'real person', 'representative', 'reservations', 'reservation team', 'customer care', 'customer service', 'support', 'mail', 'social', 'instagram', 'facebook', 'linkedin', 'youtube', 'رقم', 'هاتف', 'फोन', 'नंबर', 'نمبر', 'رابطہ'],
   ['what is your phone number', 'contact the hotel', 'i want to talk to someone', 'whatsapp number', 'رقم الهاتف'],
   () => ({ text: `You can reach us any time:\n- Phone: ${TEL}\n- WhatsApp: ${WA}\n- Email: ${MAIL}\n- Address: ${HOTEL.address}\n\nFollow us on [Instagram](${LINKS.instagram}), [Facebook](${LINKS.facebook}), [LinkedIn](${LINKS.linkedin}) and [YouTube](${LINKS.youtube}).`, chips: CHIPS.contact }), { mult: 1.1 });
@@ -370,7 +370,7 @@ intent('language', ['do you speak', 'speak arabic', 'speak hindi', 'speak urdu',
   () => ({ text: `You're welcome to write to me in English, Arabic, Hindi or Urdu (including Roman Urdu); I'll do my best to understand. My detailed answers are in English, and our front-desk team can help you in person at any hour.`, chips: CHIPS.main }), { mult: 1.1 });
 intent('out_of_scope', ['weather', 'temperature', 'news', 'joke', 'jokes', 'stock', 'bitcoin', 'politics', 'movie', 'song', 'recipe', 'homework', 'translate', 'calculate', 'capital of', 'president', 'who won', 'lottery', 'horoscope', 'visa', 'currency', 'tipping', 'code', 'python'],
   ['what is the weather', 'tell me a joke', 'who won the match', 'bitcoin price'],
-  () => ({ text: `That's a little outside what I can help with. I'm here for questions about Leyen Hotel and your stay in Dubai Marina: rooms, dining, facilities, location, offers and booking.`, chips: CHIPS.main }), { mult: 1.2 });
+  () => ({ text: `That's a little outside what I can help with. I'm here for questions about Marina Byblos Hotel and your stay in Dubai Marina: rooms, dining, facilities, location, offers and booking.`, chips: CHIPS.main }), { mult: 1.2 });
 
 /* things the hotel has not published: one honest answer each */
 const UNPUBLISHED = [
@@ -442,7 +442,7 @@ export function respond(input, mem = newMemory(), now = new Date()) {
     mem.offer = reply.offer || null;
     return { intent: id, events: [{ t: 'text', text: body }, ...(reply.events || [])], chips: reply.chips || CHIPS.main, mem };
   };
-  if (!n) return done('empty', { text: `I didn't catch that. What would you like to know about Leyen Hotel?`, chips: CHIPS.main });
+  if (!n) return done('empty', { text: `I didn't catch that. What would you like to know about Marina Byblos Hotel?`, chips: CHIPS.main });
 
   // "the second one", "book it" after cards were shown
   const pick = ordinalPick(n, mem.lastRooms.length);

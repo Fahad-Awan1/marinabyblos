@@ -18,24 +18,31 @@ window.__mbh = true; // tells the inline safety timer that JS booted
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
+// The intro starts first, so its frames are never held up. The rest of the page sets itself up while the
+// curtain is still closed (its rings spin on the compositor, so they keep moving), and the curtain opens
+// only once that is done. A returning visitor sees no intro, so it all runs at once.
 initSmooth();
 stopScroll();
 prepareHero();
 
-initCursor();
-initBooking();
-// pinned scenes first, in page order, so later triggers measure the added pin spacing
-initCollage();
-initReel();
-initRooms();
-initDining();
-initStory();
-initReveals();
-initMarquees();
-initAmenities();
-initSections();
-initMark(); // logo keeps its own sun/moon cycle
-initNav(); // its colour-switch triggers span every section, so they go after all pins
+const setup = [
+  initCursor,
+  initBooking,
+  // pinned scenes first, in page order, so later triggers measure the added pin spacing
+  initCollage, initReel, initRooms, initDining, initStory,
+  initReveals, initMarquees, initAmenities, initSections,
+  initMark, // logo keeps its own sun/moon cycle
+  initNav, // its colour-switch triggers span every section, so they go after all pins
+];
+const introEl = document.querySelector('.intro');
+const quick = reduceMotion || !introEl || getComputedStyle(introEl).display === 'none';
+const pageReady = new Promise((done) => {
+  if (quick) { setup.forEach((f) => f()); done(); return; }
+  let i = 0;
+  const step = () => { setup[i++](); if (i < setup.length) setTimeout(step, 0); else done(); };
+  setTimeout(step, 1500);   // after the rings have grown in
+});
+const intro = runIntro(pageReady);
 
 // WebGL is desktop-only and loaded on demand so it never blocks first paint.
 if (finePointer && !reduceMotion && window.innerWidth > 900) {
@@ -44,7 +51,7 @@ if (finePointer && !reduceMotion && window.innerWidth > 900) {
   else setTimeout(load, 1200);
 }
 
-runIntro().then((info) => {
+Promise.all([intro, pageReady]).then(([info]) => {
   heroIntro(info);
   startScroll();
   ScrollTrigger.refresh();

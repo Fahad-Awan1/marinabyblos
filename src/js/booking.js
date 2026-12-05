@@ -8,10 +8,16 @@ const addDays = (d, n) => { const c = new Date(d); c.setDate(c.getDate() + n); r
 
 // TODO: confirm deep-link parameter names with RevChill. The base URL is the one
 // the current site uses; the extra query params are ignored if unsupported.
-export function bookingUrl({ checkin, checkout, adults, children, rooms }) {
+// roomtype: 'renovated' | 'classic' | '' (any); room: deluxe | standard | junior | executive
+export function bookingUrl({ checkin, checkout, adults, children, rooms, roomtype = '', room = '' }) {
   const q = new URLSearchParams({ checkin, checkout, adults, children, rooms });
+  if (roomtype) q.set('roomtype', roomtype);
+  if (room) q.set('room', room);
   return `${ENGINE}?${q}`;
 }
+
+// the dates and guests last chosen in the hero form, so a room's Book button carries them
+let current = null;
 
 function setup(form) {
   const state = { adults: 2, children: 0, rooms: 1 };
@@ -66,12 +72,24 @@ function setup(form) {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    window.location.href = bookingUrl({ checkin: checkin.value, checkout: checkout.value, ...state });
+    const roomtype = form.querySelector('[name=roomtype]')?.value || '';
+    window.location.href = bookingUrl({ checkin: checkin.value, checkout: checkout.value, ...state, roomtype });
   });
 
   render();
+  return () => ({ checkin: checkin.value, checkout: checkout.value, ...state });
 }
 
 export function initBooking() {
-  document.querySelectorAll('[data-booking]').forEach(setup);
+  document.querySelectorAll('[data-booking]').forEach((form) => {
+    const get = setup(form);
+    if (form.hasAttribute('data-hero-booking')) current = get;
+  });
+  // each room card books its own room type (renovated or classic)
+  document.querySelectorAll('[data-book-room]').forEach((a) => a.addEventListener('click', (e) => {
+    if (!current) return;
+    e.preventDefault();
+    const [roomtype, room] = a.dataset.bookRoom.split(':');
+    window.location.href = bookingUrl({ ...current(), roomtype, room });
+  }));
 }

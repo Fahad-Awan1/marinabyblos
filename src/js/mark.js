@@ -1,7 +1,7 @@
 import { gsap, reduceMotion } from './gsap.js';
 
 /*
- * The Leyen mark is a sun over a moon. It keeps its own day and night, independent
+ * The Leven mark is a sun over a moon. It keeps its own day and night, independent
  * of scrolling (the nav hides while scrolling down, so a scroll-linked turn would
  * rarely be seen): sun up for a second, a steady turn to moon up, a second, and on
  * round to sun again, always turning the same way.

@@ -1,5 +1,6 @@
 import { gsap, ScrollTrigger, reduceMotion } from './gsap.js';
 import { autoPlayInView } from './media.js';
+import { scroll } from './smooth.js';
 
 // Every scene runs on both layouts; `m` (phone) only changes distances and sizes.
 const BP = { d: '(min-width: 901px)', m: '(max-width: 900px)' };
@@ -15,8 +16,8 @@ export function initCollage() {
   const pin = root.querySelector('.collage__pin');
   const tiles = [...root.querySelectorAll('.tile')];
 
-  const night = { backgroundColor: '#261111', color: '#eae5dc' };
-  const day = { backgroundColor: '#eae5dc', color: '#261111' };
+  const night = { backgroundColor: '#0c2342', color: '#f1f4f8' };
+  const day = { backgroundColor: '#f1f4f8', color: '#0c2342' };
 
   gsap.matchMedia().add(BP, ({ conditions: { m } }) => {
     if (m) return collagePhone(root, pin, tiles, night, day);
@@ -119,13 +120,43 @@ export function initReel() {
   });
 }
 
+/* ---------- go to a place on the page ---------- */
+const flyTo = (y) => { if (scroll.lenis) scroll.lenis.scrollTo(y, { duration: 1.8 }); else window.scrollTo({ top: y, behavior: 'smooth' }); };
+
+// the rooms section scrolls sideways while pinned, so the target is worked out from its scroll trigger
+export function goToRoom(id) {
+  const root = document.querySelector('[data-rooms]');
+  const room = document.getElementById(id.startsWith('room-') ? id : `room-${id}`);
+  if (!root || !room) return;
+  const track = root.querySelector('.rooms__track');
+  const st = ScrollTrigger.getAll().find((t) => t.trigger === root && t.pin);
+  let y;
+  if (st) {
+    const distance = Math.max(0, track.scrollWidth - innerWidth);
+    const left = room.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const x = Math.min(distance, Math.max(0, left - gutter));
+    y = st.start + (distance ? x / distance : 0) * (st.end - st.start);
+  } else {
+    y = root.getBoundingClientRect().top + window.scrollY;
+  }
+  flyTo(y);
+  setTimeout(() => {
+    room.classList.add('is-flash');
+    setTimeout(() => room.classList.remove('is-flash'), 2400);
+  }, 1900);
+}
+
 /*
  * Rooms: pinned sideways scroll on every screen. Desktop cards are drawn by
  * WebGL (corner peel); phones get a light CSS 3D swing-in per card instead.
  */
 export function initRooms() {
   const root = document.querySelector('[data-rooms]');
-  if (!root || reduceMotion) return;
+  if (!root) return;
+  // the Newly renovated / Classic links slide the pinned track to that group (not Lenis's own anchor jump)
+  root.querySelectorAll('.rooms__jump a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); goToRoom(a.hash.slice(1)); }));
+  if (reduceMotion) return;
   const track = root.querySelector('.rooms__track');
   const bar = root.querySelector('.rooms__bar span');
 

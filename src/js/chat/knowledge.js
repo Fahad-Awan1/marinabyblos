@@ -1,10 +1,10 @@
-// Everything Leyen (the concierge chatbot) knows about the hotel. HARD-CODED on purpose, no API:
+// Everything the concierge chatbot knows about the hotel. HARD-CODED on purpose, no API:
 // this file is the single source of truth for the bot's answers, so edit facts here and nowhere else.
 // Sources: the Canva draft ("Hotel draft website") and the content already on the site.
 // Run `npm run audit:chat` to check that nothing on the site is missing from this file.
 
 export const HOTEL = {
-  name: 'Leyen Hotel',
+  name: 'Marina Byblos Hotel',
   stars: 'deluxe 4-star',
   rooms: 182,
   intro: 'A modern, deluxe 4-star hotel in the heart of Dubai Marina with 182 non-smoking rooms and suites, designed for both business and leisure stays: comfort, location and warm hospitality.',
@@ -212,7 +212,7 @@ export const FACILITIES = [
 export const OFFERS = [
   { name: 'Book 3 nights, get 1 night free', text: 'Stay-longer offer shown on the hotel website.' },
   { name: 'Early Bird Discount', text: 'Discount for booking ahead.' },
-  { name: 'Leyen Loyalty Club (MBH Loyalty Program)', text: 'Free to join. Members save 10% the moment they join and get member rates when they book direct. Sign up: ' + LINKS.loyalty },
+  { name: 'Marina Byblos Loyalty Club (MBH Loyalty Program)', text: 'Free to join. Members save 10% the moment they join and get member rates when they book direct. Sign up: ' + LINKS.loyalty },
   { name: 'Celebration packages & seasonal events', text: 'The hotel runs celebration packages, hotel perks and seasonal events (see the offers page).' },
 ];
 

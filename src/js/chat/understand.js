@@ -220,10 +220,10 @@ export function ordinalPick(t, n) {
 /* ---------- short lines in the guest's language ---------- */
 export const LOCAL = {
   greeting: {
-    ar: 'أهلاً وسهلاً بكم في فندق ليين! كيف يمكنني مساعدتكم؟',
-    ur: 'لیین ہوٹل میں خوش آمدید! بتائیے، آپ کی کیا مدد کی جا سکتی ہے؟',
-    hi: 'लेयेन होटल में आपका स्वागत है! बताइए, आपकी क्या मदद की जा सकती है?',
-    rur: 'Leyen Hotel mein khush aamdeed! Bataiye, aap ki kya madad ki ja sakti hai?',
+    ar: 'أهلاً وسهلاً بكم في فندق مارينا بيبلوس! كيف يمكنني مساعدتكم؟',
+    ur: 'مرینا بائیبلوس ہوٹل میں خوش آمدید! بتائیے، آپ کی کیا مدد کی جا سکتی ہے؟',
+    hi: 'मरीना बिब्लोस होटल में आपका स्वागत है! बताइए, आपकी क्या मदद की जा सकती है?',
+    rur: 'Marina Byblos Hotel mein khush aamdeed! Bataiye, aap ki kya madad ki ja sakti hai?',
   },
   thanks: {
     ar: 'شكراً لكم! يسعدنا خدمتكم.',

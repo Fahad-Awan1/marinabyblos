@@ -2,17 +2,18 @@ import '../styles/chat.css';
 import { ScrollTrigger, reduceMotion } from './gsap.js';
 import { scroll, stopScroll, startScroll } from './smooth.js';
 import { bookingUrl } from './booking.js';
+import { goToRoom } from './scenes.js';
 import { respond, newMemory, START_CHIPS } from './chat/brain.js';
 
 /*
- * Leven, the concierge chat. A floating button opens a panel. The answers come from a hard-coded
+ * The concierge chat (no name of its own for now). A floating button opens a panel. The answers come from a hard-coded
  * brain (src/js/chat/brain.js): no API, no server, no key. Room and restaurant cards open the
  * matching place on the page; the booking button hands over a link with dates and guests filled in.
  *
  * To plug in a real AI later, replace the one `respond(...)` call in ask() with a call to your API
  * that returns the same { events, chips } shape.
  */
-const GREETING = 'Hello, I’m Leven, the virtual concierge of Leyen Hotel. I can show you our rooms, tell you about dining, the pool and spa, or help you start a booking. How can I help?';
+const GREETING = 'Hello, I’m the virtual concierge of Marina Byblos Hotel. I can show you our rooms, tell you about dining, the pool and spa, or help you start a booking. How can I help?';
 const phone = window.matchMedia('(max-width: 640px)');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,33 +68,6 @@ function renderRich(root, text) {
   }
 }
 
-/* ---------- go to a place on the page ---------- */
-const flyTo = (y) => { if (scroll.lenis) scroll.lenis.scrollTo(y, { duration: 1.8 }); else window.scrollTo({ top: y, behavior: 'smooth' }); };
-
-// the rooms section scrolls sideways while pinned, so the target is worked out from its scroll trigger
-function goToRoom(id) {
-  const root = document.querySelector('[data-rooms]');
-  const room = document.getElementById(`room-${id}`);
-  if (!root || !room) return;
-  const track = root.querySelector('.rooms__track');
-  const st = ScrollTrigger.getAll().find((t) => t.trigger === root && t.pin);
-  let y;
-  if (st) {
-    const distance = Math.max(0, track.scrollWidth - innerWidth);
-    const left = room.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-    const x = Math.min(distance, Math.max(0, left - gutter));
-    y = st.start + (distance ? x / distance : 0) * (st.end - st.start);
-  } else {
-    y = root.getBoundingClientRect().top + window.scrollY;
-  }
-  flyTo(y);
-  setTimeout(() => {
-    room.classList.add('is-flash');
-    setTimeout(() => room.classList.remove('is-flash'), 2400);
-  }, 1900);
-}
-
 // the dining section: scroll to it, then pick that venue in the fan
 function goToVenue(tag) {
   const root = document.getElementById('dining');
@@ -113,26 +87,24 @@ export function initChat() {
   let open = false;
 
   /* ---------- markup ---------- */
-  const navMark = document.querySelector('.nav .mark');
   const mark = () => {
-    if (!navMark) return el('span');
-    const c = navMark.cloneNode(true);
-    c.removeAttribute('style');
-    return c;
+    const s = el('span', 'chat__bell');
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8V6M10 6h4M3 20h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    return s;
   };
 
   const root = el('div', 'chat');
   const launcher = el('button', 'chat__launcher');
   launcher.type = 'button';
-  launcher.setAttribute('aria-label', 'Chat with Leven, our concierge');
+  launcher.setAttribute('aria-label', 'Chat with our concierge');
   launcher.setAttribute('aria-expanded', 'false');
   launcher.setAttribute('aria-controls', 'chat-panel');
-  launcher.append(mark(), el('span', 'chat__launcher-label', 'Ask Leven'));
+  launcher.append(mark(), el('span', 'chat__launcher-label', 'Ask concierge'));
 
   const panel = el('section', 'chat__panel');
   panel.id = 'chat-panel';
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'Chat with Leven');
+  panel.setAttribute('aria-label', 'Chat with our concierge');
   panel.setAttribute('data-lenis-prevent', '');
   panel.inert = true;
 
@@ -140,7 +112,7 @@ export function initChat() {
   const avatar = el('span', 'chat__avatar');
   avatar.append(mark());
   const who = el('div', 'chat__who');
-  who.append(el('strong', '', 'Leven'), el('span', '', 'Concierge · Virtual assistant'));
+  who.append(el('strong', '', 'Concierge'), el('span', '', 'Marina Byblos · Virtual assistant'));
   const close = el('button', 'chat__close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', 'Close chat');
@@ -169,7 +141,7 @@ export function initChat() {
   send.append(arrow);
   form.append(input, send);
 
-  const note = el('p', 'chat__note', 'Leven is a virtual assistant. Please confirm important details with the hotel.');
+  const note = el('p', 'chat__note', 'This is a virtual assistant. Please confirm important details with the hotel.');
   panel.append(head, log, chips, form, note);
   root.append(launcher, panel);
   document.body.append(root);
@@ -230,7 +202,7 @@ export function initChat() {
     log.append(m);
     scrollDown();
   }
-  const typing = () => { const t = el('div', 'msg msg--bot msg--typing'); t.append(el('i'), el('i'), el('i')); t.setAttribute('aria-label', 'Leven is typing'); return t; };
+  const typing = () => { const t = el('div', 'msg msg--bot msg--typing'); t.append(el('i'), el('i'), el('i')); t.setAttribute('aria-label', 'The concierge is typing'); return t; };
 
   // the answer appears word by word, like someone typing
   async function typeOut(text) {
