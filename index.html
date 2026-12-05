@@ -44,7 +44,7 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__mbh)document.documentElement.classList.remove("js")},5000);try{if(sessionStorage.getItem('mbh-intro'))document.documentElement.classList.add('is-returning')}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__mbh)document.documentElement.classList.remove("js")},5000);try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType('navigation')[0].type!=='reload')document.documentElement.classList.add('is-returning')}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
