@@ -11,37 +11,37 @@
 @import '@fontsource/baskervville/700.css';
 
 :root {
-  /* brand palette: the Marina Byblos blues (logo navy #16539b, sky #20a7ce) on cool white */
-  --soil: #0c2342;       /* deep navy: the dark ground */
-  --bark: #16539b;       /* logo navy */
-  --clay: #5b8fc7;       /* soft blue */
-  --ochre: #2f6fae;      /* mid blue */
-  --golden: #8fb8d8;     /* pale steel blue */
-  --terracotta: #16539b; /* accent on light grounds: logo navy */
-  --ember: #20a7ce;      /* accent on dark grounds: logo sky blue */
-  --limestone: #d6dde6;  /* cool grey */
+  /* brand palette from the client's reference: navy, a touch of beige (Leven), and a warm gold accent */
+  --soil: #0e293b;       /* deep navy: the dark ground */
+  --bark: #1d4a68;       /* navy-teal: accent text on light grounds */
+  --clay: #5b8aa5;       /* soft steel blue */
+  --ochre: #2b556f;      /* mid navy */
+  --golden: #d6b66f;     /* gold: the accent */
+  --terracotta: #1d4a68; /* accent on light grounds */
+  --ember: #d6b66f;      /* accent on dark grounds: gold */
+  --limestone: #e8dccb;  /* beige */
   --olive: #3c3c32;
   --lagoon: #416a6a;
   --deepwater: #1b3336;
   --twilight: #29315d;
-  --bloom: #bfe6f3;
+  --bloom: #f1e4c4;
   --white: #ffffff;      /* the white dot in the palette's swatch row */
 
   /* roles (names kept from the first build: sand = light ground, night = dark ground, sun = accent).
      Every role is a palette colour or a mix of two palette colours. */
-  --sand: #f1f4f8;       /* cool white, the light ground; hex because scenes.js tweens to it */
+  --sand: #f6f0e9;       /* warm off-white, the light ground; hex because scenes.js tweens to it */
   --sand-2: var(--limestone);
   --sand-3: var(--limestone);
   --night: var(--soil);
   --ink: var(--soil);
-  --muted: color-mix(in srgb, var(--soil) 72%, var(--limestone));  /* secondary text on light grounds */
-  --muted-n: rgba(214, 221, 230, 0.74);                              /* Limestone, softened: secondary text on Soil */
-  --line: rgba(12, 35, 66, 0.14);                                    /* Soil */
-  --line-n: rgba(214, 221, 230, 0.16);                               /* Limestone */
+  --muted: color-mix(in srgb, var(--soil) 88%, var(--limestone));  /* secondary text on light grounds */
+  --muted-n: rgba(240, 230, 214, 0.92);                              /* Limestone, softened: secondary text on Soil */
+  --line: rgba(14, 41, 59, 0.14);                                    /* Soil */
+  --line-n: rgba(232, 220, 203, 0.16);                               /* Limestone */
   --sun: var(--ember);
   --sun-2: var(--golden);
   --ember-light: color-mix(in srgb, var(--ember) 55%, var(--bloom)); /* Ember lifted with Bloom for words over photos and video */
-  --shadow: 12, 35, 66;                                              /* Soil, for rgba() shadows */
+  --shadow: 14, 41, 59;                                              /* Soil, for rgba() shadows */
   /* accent for text: ember on dark grounds, terracotta on light ones (readable on cream) */
   --accent: var(--sun);
 
@@ -183,12 +183,12 @@ html.lenis, html.lenis body { height: auto; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 0 var(--gutter);
   color: var(--ink); transition: transform .7s var(--ease), color .5s var(--ease), height .5s var(--ease);
 }
-.nav::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(241, 244, 248, .78); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); opacity: 0; transition: opacity .5s, background-color .5s; }
+.nav::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(246, 240, 233, .78); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); opacity: 0; transition: opacity .5s, background-color .5s; }
 .nav.is-scrolled { --nav-h: 70px; }
 .nav.is-scrolled::before { opacity: 1; }
 .nav.is-hidden { transform: translateY(calc(-100% - var(--bar-h, 0px) - 4px)); }   /* clears the coming-soon bar above it too */
 .nav[data-theme='dark'] { color: var(--sand); }
-.nav[data-theme='dark']::before { background: rgba(12, 35, 66, .55); }
+.nav[data-theme='dark']::before { background: rgba(14, 41, 59, .55); }
 /* Logo mark: the Leven sun rising over its bowl (redrawn from the brand logo, viewBox 400 120 800 875) */
 .mark { display: block; flex: none; overflow: visible; }
 .mark__rays { fill: none; stroke: currentColor; stroke-width: 40; transform-box: view-box; transform-origin: 800px 521px; transition: transform 1s var(--ease); }
@@ -241,7 +241,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .hero { position: relative; height: 100svh; min-height: 720px; background: var(--night); color: var(--sand); overflow: hidden; }
 .hero__frame { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
 .hero__video { width: 100%; height: 100%; object-fit: cover; }
-.hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 35, 66,.55) 0%, rgba(12, 35, 66,0) 26%, rgba(12, 35, 66,.3) 50%, rgba(12, 35, 66,.86) 100%), linear-gradient(90deg, rgba(12, 35, 66,.6) 0%, rgba(12, 35, 66,0) 62%); }
+.hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 41, 59,.55) 0%, rgba(14, 41, 59,0) 26%, rgba(14, 41, 59,.3) 50%, rgba(14, 41, 59,.86) 100%), linear-gradient(90deg, rgba(14, 41, 59,.6) 0%, rgba(14, 41, 59,0) 62%); }
 .hero__content { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(var(--gutter) + 140px); z-index: 2; }
 .hero__meta { display: flex; gap: 28px; margin-bottom: 22px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-n); }
 .hero__meta span + span::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--sun); margin: 0 28px 2px -18px; vertical-align: middle; }
@@ -250,21 +250,21 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .hero__line--caps .hw + .hw { margin-left: .22em; }
 .hero__line--serif { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 6.4vw, 7.6rem); line-height: 1; letter-spacing: -0.04em; margin-top: .06em; padding-left: .08em; }
 .hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 28px; max-width: 1100px; }
-.hero__lede { max-width: 440px; font-size: 16px; color: rgba(241, 244, 248, .82); }
+.hero__lede { max-width: 440px; font-size: 16px; color: rgba(246, 240, 233, .82); }
 
 /* ---------- booking ---------- */
 .booking { position: relative; z-index: 3; }
 .booking--bar {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--gutter);
   padding: 16px; border-radius: 22px; color: var(--sand);
-  background: rgba(12, 35, 66, .42); border: 1px solid rgba(241, 244, 248, .14);
+  background: rgba(14, 41, 59, .42); border: 1px solid rgba(246, 240, 233, .14);
   backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4);
 }
-.booking__fields { display: grid; grid-template-columns: 1fr 1fr 1.2fr .95fr 1.1fr 1.15fr; gap: 12px; align-items: end; }
+.booking__fields { display: grid; grid-template-columns: 1fr 1fr 1.15fr .9fr 1.05fr 1.5fr; gap: 12px; align-items: end; }
 .field { display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
-.field__label { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .7; padding-left: 4px; }
-.field__box { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; width: 100%; border-radius: 14px; border: 1px solid rgba(241, 244, 248, .14); background: rgba(241, 244, 248, .06); font-size: 15px; text-align: left; transition: border-color .3s, background-color .3s; }
-.field__box:hover, .field__box:focus-within { border-color: rgba(241, 244, 248, .45); }
+.field__label { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .9; padding-left: 4px; }
+.field__box { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; width: 100%; border-radius: 14px; border: 1px solid rgba(246, 240, 233, .14); background: rgba(246, 240, 233, .06); font-size: 15px; text-align: left; transition: border-color .3s, background-color .3s; }
+.field__box:hover, .field__box:focus-within { border-color: rgba(246, 240, 233, .45); }
 .field select { appearance: none; -webkit-appearance: none; background: none; border: 0; outline: 0; width: 100%; min-width: 0; color: inherit; font: inherit; cursor: pointer; }
 .field select option { color: var(--night); background: var(--white); }
 .field--type .chev { pointer-events: none; margin-left: -28px; }
@@ -276,7 +276,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .step button:disabled { opacity: .25; cursor: not-allowed; }
 .step output { min-width: 1.2ch; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 .step--inline { justify-content: space-between; padding: 0 10px; }
-.step--inline span { margin-right: auto; margin-left: -4px; opacity: .8; }
+.step--inline span { margin-right: auto; margin-left: -4px; opacity: .95; }
 .pop { position: absolute; bottom: calc(100% + 10px); left: 0; right: 0; z-index: 5; min-width: 260px; padding: 18px; border-radius: 18px; background: var(--sand); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(var(--shadow),.4); display: grid; gap: 14px; }
 .pop[hidden] { display: none; }
 .booking--card .pop { bottom: auto; top: calc(100% + 10px); }
@@ -316,11 +316,11 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .collage__pin { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .collage__head { position: relative; z-index: 3; max-width: min(760px, 46vw); /* stays inside the clear centre band */ text-align: center; display: grid; justify-items: center; gap: 24px; padding: 0 var(--gutter); }
 .collage__head .display { font-size: clamp(3.6rem, 10vw, 12rem); }
-.collage__lede { max-width: min(46ch, 36vw); color: currentColor; opacity: .7; }
+.collage__lede { max-width: min(46ch, 36vw); color: currentColor; opacity: .92; }
 .tile { position: absolute; z-index: 2; will-change: transform; }
 .tile img { width: 100%; border-radius: 6px; object-fit: cover; aspect-ratio: inherit; }
 .tile figcaption { margin-top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; display: flex; gap: 10px; }
-.tile figcaption span { font-weight: 500; opacity: .55; }
+.tile figcaption span { font-weight: 500; opacity: .85; }
 /* left column 3–25vw, right column 74–97vw; the headline band (~31–69vw) is never crossed */
 .tile--1 { left: 3vw; top: 6%; width: 15vw; }
 .tile--5 { left: 13vw; top: 56%; width: 12vw; }
@@ -344,18 +344,18 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .reel__word--r { left: 52%; }
 .ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
 .ribbon path { fill: none; stroke: var(--sun); stroke-width: 54; stroke-linecap: round; }
-.reel__card { position: relative; z-index: 2; width: 46vw; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: var(--night); transform-style: preserve-3d; will-change: transform; box-shadow: 0 50px 100px -40px rgba(12, 35, 66,.55); }
+.reel__card { position: relative; z-index: 2; width: 46vw; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: var(--night); transform-style: preserve-3d; will-change: transform; box-shadow: 0 50px 100px -40px rgba(14, 41, 59,.55); }
 .reel__video { width: 100%; height: 100%; object-fit: cover; }
-.reel__caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: clamp(18px, 3vw, 44px); color: var(--sand); font-family: var(--cond); font-weight: 640; text-transform: uppercase; font-size: clamp(1.2rem, 2.4vw, 2.6rem); background: linear-gradient(transparent, rgba(12, 35, 66,.6)); opacity: 0; }
+.reel__caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: clamp(18px, 3vw, 44px); color: var(--sand); font-family: var(--cond); font-weight: 640; text-transform: uppercase; font-size: clamp(1.2rem, 2.4vw, 2.6rem); background: linear-gradient(transparent, rgba(14, 41, 59,.6)); opacity: 0; }
 .reel__caption span:last-child { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; color: var(--sun-2); }
 /* accent words that sit on video or photos: lighter coral, a little heavier, with a soft shadow so busy footage never swallows them */
-.hero__line--serif em, .plan__title em, .reel__caption span:last-child { color: var(--ember-light); font-weight: 420; text-shadow: 0 2px 28px rgba(12, 35, 66, .7), 0 1px 3px rgba(12, 35, 66, .45); }
+.hero__line--serif em, .plan__title em, .reel__caption span:last-child { color: var(--ember-light); font-weight: 420; text-shadow: 0 2px 28px rgba(14, 41, 59, .7), 0 1px 3px rgba(14, 41, 59, .45); }
 
 /* ---------- rooms ---------- */
 /* Desktop: the section is exactly one screen while pinned. Card size follows the
    viewport height (--card-h), so every room is fully visible as it slides past. */
 .rooms {
-  --card-h: max(200px, min(calc(100svh - var(--nav-h) - 400px), 42vw * 3 / 4));
+  --card-h: max(200px, min(calc(100svh - var(--nav-h) - 400px), 26vw * 3 / 4));
   position: relative; height: 100svh; min-height: 640px; background: var(--sand-2); overflow: hidden;
   display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h);
 }
@@ -363,28 +363,34 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .rooms__intro { width: clamp(300px, 34vw, 560px); height: calc(var(--card-h) + 180px); flex: none; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-right: clamp(12px, 3vw, 56px); }
 .rooms__intro .display { font-size: clamp(3rem, 6vw, 7.4rem); }
 .rooms__lede { color: var(--muted); max-width: 40ch; }
-.room { width: calc(var(--card-h) * 4 / 3); flex: none; }
-.room__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px; background: var(--sand-3); }
+.room { width: clamp(340px, 26vw, 520px); flex: none; }   /* width follows the screen width (like the text), the picture height is fitted to the screen height */
+.room__media { display: block; height: var(--card-h); width: 100%; overflow: hidden; border-radius: 20px; background: var(--sand-3); }
 .room__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .4s; }
 .room__media:hover img { transform: scale(1.04); }
 .room__meta { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 14px 20px; padding-top: 22px; }
 .room__idx { font-family: var(--cond); font-weight: 600; font-size: 1.1rem; color: var(--bark); align-self: start; padding-top: .4em; }
-.room__name { font-family: var(--cond); font-weight: 660; text-transform: uppercase; font-size: clamp(2rem, 3vw, 3.4rem); line-height: .9; display: flex; flex-direction: column; }
+.room__name { font-family: var(--cond); font-weight: 660; text-transform: uppercase; font-size: clamp(1.8rem, 2.3vw, 2.9rem); line-height: .9; display: flex; flex-direction: column; }
 .room__name em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; font-size: .58em; color: var(--muted); letter-spacing: -0.02em; margin-top: 4px; }
 .room__facts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; } /* own row under the name, wraps instead of spilling into the next card */
 .room__facts dd { white-space: nowrap; }
+.room__tag, .room__book { white-space: nowrap; }
 .room__tag { align-self: flex-start; margin-bottom: 10px; padding: 5px 10px 4px; border-radius: 999px; border: 1px solid var(--line); font-family: var(--serif); font-size: 11px; font-weight: 700; letter-spacing: .14em; line-height: 1; color: var(--bark); text-transform: uppercase; }
-.room__tag--new { border-color: transparent; background: #e45540; color: var(--white); }   /* the new rooms carry the warm colour of the new lobby */
+.room__tag--new { border-color: transparent; background: var(--golden); color: var(--soil); }   /* the new rooms carry the warm colour of the new lobby */
 .room__book { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin-top: 4px; padding: 12px 20px; border-radius: 999px; background: var(--night); color: var(--sand); font-size: 14px; font-weight: 600; transition: background-color .3s, color .3s; }
 .room__book:hover { background: var(--sun); color: var(--night); }
 .room__book:hover .arrow { transform: rotate(45deg); }
-.rooms__jump { display: flex; flex-wrap: wrap; gap: 10px; }
-.rooms__jump a { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; transition: border-color .3s, background-color .3s; }
-.rooms__jump a:first-child { background: #e45540; border-color: transparent; color: var(--white); }
-.rooms__jump a:hover { border-color: var(--ink); }
+.rooms__tabs { display: inline-flex; flex-wrap: nowrap; max-width: 100%; gap: 4px; padding: 5px; border-radius: 999px; background: var(--sand); width: fit-content; }
+.rooms__tabs button { padding: 10px 18px; white-space: nowrap; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background-color .3s, color .3s; }
+.rooms__tabs button:hover { color: var(--ink); }
+.rooms__tabs button[aria-selected='true'] { background: var(--night); color: var(--sand); }
+.rooms[data-filter='new'] .room--classic, .rooms[data-filter='new'] .rooms__group:not(.rooms__group--new),
+.rooms[data-filter='classic'] .room:not(.room--classic), .rooms[data-filter='classic'] .rooms__group--new { display: none; }
+.relaunch { display: flex; align-items: center; justify-content: space-between; gap: clamp(24px, 4vw, 60px); flex-wrap: wrap; padding: clamp(56px, 7vw, 100px) var(--gutter); background: var(--night); color: var(--sand); }
+.relaunch__text { display: grid; gap: 16px; max-width: 760px; } .relaunch__text .eyebrow { color: var(--golden); } .relaunch__text > p:last-child { color: var(--muted-n); }
+.relaunch .display em { color: var(--golden); }
 .rooms__group { width: clamp(260px, 22vw, 360px); height: var(--card-h); flex: none; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 clamp(8px, 1.5vw, 24px); border-left: 1px solid var(--line); }
 .rooms__group > p:last-child { color: var(--muted); max-width: 30ch; }
-.rooms__group--new .eyebrow { color: #e45540; }
+.rooms__group--new .eyebrow { color: #9a7a30; }
 .room__facts dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .rooms__end { width: clamp(280px, 26vw, 420px); height: var(--card-h); flex: none; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; padding: 0 clamp(12px, 3vw, 48px); }
 .rooms__bar { margin: clamp(24px, 3vh, 44px) var(--gutter) 0; height: 2px; background: var(--line); border-radius: 2px; }
@@ -397,7 +403,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .fan { position: relative; height: clamp(360px, 34vw, 560px); }
 .card {
   position: absolute; left: 50%; bottom: 0; width: clamp(200px, 19vw, 320px); aspect-ratio: 3 / 4; margin-left: calc(clamp(200px, 19vw, 320px) / -2);
-  border-radius: 26px; overflow: hidden; transform-origin: 50% 120%; box-shadow: 0 30px 60px -30px rgba(12, 35, 66,.5);
+  border-radius: 26px; overflow: hidden; transform-origin: 50% 120%; box-shadow: 0 30px 60px -30px rgba(14, 41, 59,.5);
   will-change: transform; outline-offset: 6px;
   /* `translate` composes with the GSAP-driven `transform`, so hover lift never fights the fan */
   transition: translate .6s var(--ease);
@@ -408,7 +414,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .card:hover img { transform: scale(1.06); }
 .card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--sun); transition: box-shadow .4s var(--ease); }
 .card.is-active::after { box-shadow: inset 0 0 0 4px var(--sun); }
-.card__tag { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(12, 35, 66,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--sand); font-family: var(--cond); font-weight: 640; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .02em; text-align: left; }
+.card__tag { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(14, 41, 59,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--sand); font-family: var(--cond); font-weight: 640; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .02em; text-align: left; }
 .venue-info { display: grid; max-width: 640px; margin: clamp(40px, 5vw, 64px) auto 0; }
 .vi { grid-area: 1 / 1; display: grid; justify-items: center; gap: 14px; visibility: hidden; }
 .vi.is-active { visibility: visible; }
@@ -429,10 +435,10 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .story__frames { position: absolute; inset: 0; isolation: isolate; } /* frame z-index swaps during the circle wipe stay below the veil */
 .story__frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
 .story__frame.is-active { visibility: visible; }
-.story__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 35, 66,.88) 0%, rgba(12, 35, 66,.55) 42%, rgba(12, 35, 66,.1) 100%); }
+.story__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 41, 59,.88) 0%, rgba(14, 41, 59,.55) 42%, rgba(14, 41, 59,.1) 100%); }
 .story__count { position: absolute; right: calc(var(--gutter) + 20px); top: calc(var(--nav-h) + 20px); display: flex; align-items: flex-start; gap: 8px; font-family: var(--cond); font-weight: 640; }
 .odo--story { font-size: clamp(5rem, 12vw, 12rem); color: var(--sun); }
-.story__of { font-size: clamp(1.2rem, 2vw, 2rem); opacity: .6; margin-top: .4em; }
+.story__of { font-size: clamp(1.2rem, 2vw, 2rem); opacity: .9; margin-top: .4em; }
 .story__dashes { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .story__dashes i { position: relative; height: 3px; border-radius: 3px; background: var(--line-n); overflow: hidden; }
 .story__dashes i::after { content: ''; position: absolute; inset: 0; background: var(--sun); transform-origin: left; transform: scaleX(var(--p, 0)); }
@@ -441,7 +447,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .story__step .eyebrow { color: var(--muted-n); }
 .story__step h3 { font-family: var(--cond); font-weight: 660; text-transform: uppercase; font-size: clamp(3.6rem, 8vw, 9rem); line-height: .84; }
 .story__step h3 em { font-family: var(--serif); font-style: italic; font-weight: 300; text-transform: none; color: var(--ember-light); letter-spacing: -0.03em; }
-.story__step > p:not(.eyebrow) { color: rgba(241, 244, 248,.8); max-width: 42ch; }
+.story__step > p:not(.eyebrow) { color: rgba(246, 240, 233,.8); max-width: 42ch; }
 .story__time { font-size: 13px; font-weight: 600; letter-spacing: .08em; padding-top: 14px; border-top: 1px solid var(--line-n); }
 
 /* ---------- amenities hover list (Klausen) ---------- */
@@ -450,7 +456,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .booth__media { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; }
 .booth__media img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
 .booth__media:hover img { scale: 1.03; }
-.booth__new { position: absolute; left: 18px; top: 18px; padding: 7px 14px 6px; border-radius: 999px; background: #e45540; color: var(--white); font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.booth__new { position: absolute; left: 18px; top: 18px; padding: 7px 14px 6px; border-radius: 999px; background: var(--golden); color: var(--soil); font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .booth__body { display: grid; justify-items: start; gap: 24px; }
 .booth__lede { max-width: 44ch; color: var(--muted); font-size: 1.1rem; }
 .booth__facts { display: grid; gap: 0; width: 100%; max-width: 480px; border-top: 1px solid var(--line); }
@@ -513,8 +519,8 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .mcard {
   position: relative; width: min(500px, 100%); aspect-ratio: 1.586; border-radius: 26px; padding: clamp(22px, 2.6vw, 34px);
   display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
-  background: radial-gradient(120% 120% at 100% 0%, rgba(32, 167, 206,.35), transparent 50%), linear-gradient(140deg, var(--bark), var(--night) 70%);
-  border: 1px solid rgba(241, 244, 248,.16); box-shadow: 0 60px 100px -40px rgba(var(--shadow),.8), inset 0 1px 0 rgba(255,255,255,.08);
+  background: radial-gradient(120% 120% at 100% 0%, rgba(214, 182, 111,.35), transparent 50%), linear-gradient(140deg, var(--bark), var(--night) 70%);
+  border: 1px solid rgba(246, 240, 233,.16); box-shadow: 0 60px 100px -40px rgba(var(--shadow),.8), inset 0 1px 0 rgba(255,255,255,.08);
   transform-style: preserve-3d; will-change: transform;
 }
 .mcard__shine { position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.18), transparent 45%); pointer-events: none; }
@@ -529,7 +535,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .plan__pin { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .plan__window { position: absolute; inset: 0; clip-path: inset(22% 34% 22% 34% round 30px); will-change: clip-path; }
 .plan__window img { width: 100%; height: 100%; object-fit: cover; }
-.plan__window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 35, 66,.25), rgba(12, 35, 66,.55)); }
+.plan__window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 41, 59,.25), rgba(14, 41, 59,.55)); }
 .plan__title { position: relative; z-index: 2; text-align: center; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: clamp(3.4rem, 10vw, 12rem); line-height: .85; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
 .plan__title > span { display: block; white-space: nowrap; }
 .plan .booking--card { position: absolute; right: var(--gutter); top: 50%; z-index: 3; transform: translateY(-50%); }
@@ -544,7 +550,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .footer__logo { display: flex; align-items: center; gap: 18px; }
 .footer__lock { height: 96px; }
 .socials { display: flex; gap: 8px; margin-top: 8px; }
-.socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(241, 244, 248,.07); transition: background-color .3s, color .3s; }
+.socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(246, 240, 233,.07); transition: background-color .3s, color .3s; }
 .socials a:hover { background: var(--sun); color: var(--night); }
 .socials svg { width: 18px; height: 18px; fill: currentColor; }
 .footer__col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; font-size: 15px; }
@@ -553,7 +559,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .footer__h { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 6px; color: var(--sand); }
 .footer__news { display: grid; gap: 12px; align-content: start; }
 .footer__news > p:not(.footer__h) { color: var(--muted-n); font-size: 15px; }
-.news { display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 6px 0 22px; border-radius: 999px; background: rgba(241, 244, 248,.07); margin-top: 6px; }
+.news { display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 6px 0 22px; border-radius: 999px; background: rgba(246, 240, 233,.07); margin-top: 6px; }
 .news input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; }
 .news input::placeholder { color: var(--muted-n); }
 .news button { width: 46px; height: 46px; border-radius: 50%; background: var(--sun); color: var(--night); display: grid; place-items: center; transition: transform .4s var(--ease); }
@@ -627,7 +633,7 @@ a:hover > .roll > span { transform: translateY(-100%); }
   .card__tag { left: 8px; right: 8px; bottom: 8px; padding: 7px 9px; border-radius: 10px; font-size: .85rem; }
   .card:hover { translate: none; } /* :hover sticks after a tap on touch screens */
   .card.is-active { translate: 0 -24px; }
-  .story__veil { background: linear-gradient(0deg, rgba(12, 35, 66,.92) 0%, rgba(12, 35, 66,.45) 60%, rgba(12, 35, 66,.2) 100%); }
+  .story__veil { background: linear-gradient(0deg, rgba(14, 41, 59,.92) 0%, rgba(14, 41, 59,.45) 60%, rgba(14, 41, 59,.2) 100%); }
   .story__step { justify-content: flex-end; padding-bottom: 16vh; }
   /* amenities: the row crossing the middle of the screen lights up and shows its photo */
   .amen__list li { grid-template-columns: 34px 1fr auto; gap: 12px; }
@@ -662,3 +668,28 @@ a:hover > .roll > span { transform: translateY(-100%); }
   .js [data-reveal], .js [data-converge], .js [data-hero-serif], .js [data-hero-fade], .js [data-hero-booking] { visibility: visible; }
   .curve::before { transform: translateY(-100%) scaleY(0); }
 }
+
+/* phones held sideways: the room cards drop their facts so the name and Book button stay on screen */
+@media (max-height: 520px) { .room__facts { display: none; } .room__tag { margin-bottom: 4px; } }
+
+/* nav over the bright hero photo: a soft navy fade behind it and a little shadow, so Rooms / Dining / ... stay readable */
+.nav::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 70px); z-index: -2; pointer-events: none; opacity: 0; background: linear-gradient(rgba(14, 41, 59, .78), rgba(14, 41, 59, .38) 55%, rgba(14, 41, 59, 0)); transition: opacity .5s; }
+.nav[data-theme='dark']:not(.is-scrolled)::after { opacity: 1; }
+.nav[data-theme='dark'] .nav__links a { opacity: 1; font-weight: 600; text-shadow: 0 1px 10px rgba(14, 41, 59, .75); }
+.nav[data-theme='dark'] .logo-img { filter: drop-shadow(0 1px 8px rgba(14, 41, 59, .6)); }
+@media (max-width: 420px) { .rooms__tabs button { padding: 9px 12px; font-size: 13px; } }
+.collage .eyebrow { color: currentColor; opacity: .92; }
+.collage .display em { color: currentColor; -webkit-text-fill-color: currentColor; background: none; }
+/* phones: the reel's words sit in the middle of a full-height pin, which left a big empty gap under the numbers; pull it up */
+@media (max-width: 700px) { .numbers { position: relative; z-index: 2; } .reel { margin-top: -34svh; } }
+/* phones: room text as one clean left-aligned column (no number column beside it), facts in a tidy 2x2 grid */
+@media (max-width: 700px) {
+  .room__meta { grid-template-columns: 1fr; gap: 14px; padding-top: 18px; }
+  .room__idx { display: none; }
+  .room__facts, .room__book { grid-column: 1; }
+  .room__name { font-size: 2.1rem; }
+  .room__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; font-size: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .room__facts dd { white-space: normal; }
+  .room__book { width: 100%; justify-content: center; padding: 14px 20px; font-size: 15px; }
+}
+@media (max-width: 700px) and (max-height: 520px) { .room__facts { display: none; } }

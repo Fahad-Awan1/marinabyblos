@@ -79,10 +79,10 @@ html:not(.js) .intro, .is-returning .intro { display: none; }
 .iu-h1 .c { display: inline-block; }
 .iu-h1 .o { display: inline-grid; place-items: center; width: .74em; height: .74em; margin: 0 .02em; vertical-align: -.02em; }
 .iu-h1 .o .mark { width: 100%; height: 100%; color: var(--sand); }
-.iu-sub { margin-top: clamp(4px, 1.2vh, 14px); display: inline-block; position: relative; font-family: var(--hand); font-weight: 700; color: var(--ember); font-size: clamp(1.9rem, 3.6vw, 3.3rem); rotate: -3deg; }
+.iu-sub { margin-top: clamp(4px, 1.2vh, 14px); display: inline-block; position: relative; font-family: var(--hand); font-weight: 700; color: var(--ember); font-size: clamp(1.15rem, 2.4vw, 2.2rem); rotate: -3deg; }
 .iu-sub svg { position: absolute; left: -4%; bottom: -14px; width: 108%; height: 22px; overflow: visible; }
 .iu-sub svg path { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linecap: round; }
-.iu-meta { margin-top: 10px; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--limestone); }
+.iu-meta { margin-top: 22px; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--limestone); }
 .iu-enter { position: relative; flex: none; height: 54px; padding: 0 28px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px;
   background: var(--ember) !important; color: var(--soil) !important; font-weight: 700; font-size: 15px; white-space: nowrap; box-shadow: 0 12px 40px rgba(228, 85, 64, .35); transition: background-color .3s, scale .2s; }
 .iu-enter:hover { background: var(--sand) !important; } .iu-enter:active { scale: .97; }
@@ -131,3 +131,59 @@ html:not(.js) .intro, .is-returning .intro { display: none; }
 :root { --bar-h: 0px; } .has-bar { --bar-h: 36px; }
 .has-bar .nav { top: var(--bar-h); }
 @media (prefers-reduced-motion: reduce) { .bar__row { animation: none; } }
+
+/* countdown to the reveal */
+.iu-count { display: flex; justify-content: center; gap: clamp(8px, 1.4vw, 16px); margin-top: clamp(8px, 1.8vh, 18px); }
+.iu-count div { min-width: clamp(54px, 6vw, 78px); padding: 8px 6px 6px; border: 1px solid rgba(196, 152, 101, .55); border-radius: 8px; background: rgba(38, 17, 17, .55); text-align: center; }
+.iu-count b { display: block; font: 400 clamp(1.3rem, 2.4vw, 2rem)/1 var(--serif); color: var(--sand); font-variant-numeric: tabular-nums; }
+.iu-count small { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--golden); }
+.iu-sub em { color: inherit; }
+@media (max-height: 520px) and (min-width: 701px) { .iu-count { display: none; } }
+
+/* surprise teaser (the client's reference): shown when the curtain opens, then gives way to COMING SOON */
+.iu-teaser { position: absolute; inset: 0; z-index: 9; background: #231010; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2vh, 20px); padding: 60px 20px 40px; text-align: center; visibility: hidden; }
+.tz-top { position: absolute; left: clamp(20px, 5vw, 64px); top: clamp(22px, 4vh, 40px); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--golden); }
+.tz-sun { width: 52px; fill: none; stroke: var(--golden); stroke-width: 2; stroke-linecap: round; }
+.tz-h { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: 1.1; max-width: 16ch; color: var(--sand); }
+.tz-h em { color: var(--ember); }
+.tz-p { max-width: 42ch; color: var(--limestone); font-size: clamp(.95rem, 1.3vw, 1.1rem); }
+.iu-teaser .iu-count { margin-top: 6px; } .iu-teaser .iu-count div { min-width: clamp(64px, 8vw, 96px); padding: 12px 8px 9px; } .iu-teaser .iu-count b { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+.tz-date { font-size: 13px; color: var(--limestone); }
+.tz-tag { font: italic 400 clamp(1.1rem, 1.8vw, 1.5rem)/1 var(--serif); color: var(--golden); } .tz-tag i { opacity: .5; margin: 0 6px; }
+.tz-form { display: flex; gap: 10px; width: min(480px, 90vw); }
+.tz-form input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(196, 152, 101, .4); background: rgba(255, 255, 255, .05); color: var(--sand); font: inherit; }
+.tz-form button { height: 48px; padding: 0 22px; border-radius: 999px; background: var(--golden); color: var(--soil); font-weight: 700; white-space: nowrap; }
+.tz-note { font-size: 12px; color: var(--limestone); opacity: .8; max-width: 60ch; }
+@media (max-width: 700px) { .tz-form { flex-direction: column; } .tz-sun { width: 40px; } }
+@media (max-height: 640px) { .tz-note, .tz-p { display: none; } .tz-sun { display: none; } }
+
+/* the final screen is the client's picture (public/img/coming-soon.jpg) on wide screens; phones and tall screens keep the live cards */
+.iu-poster { display: none; position: absolute; inset: 0; z-index: 1; background: #1e120d; overflow: hidden; }
+.iu-poster__bg { position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(60px) brightness(.5) saturate(1.1); }
+.iu-poster__box { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100vw, 100vh * 1280 / 789); aspect-ratio: 1280 / 789; }
+.iu-poster__box img { width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.iu-hit { position: absolute; left: 40.5%; top: 89.2%; width: 20.2%; height: 7.8%; border-radius: 999px; cursor: pointer; transition: box-shadow .4s, background-color .4s, scale .3s; animation: iu-hit 2.6s ease-in-out infinite; }
+.iu-hit:hover { background: rgba(228, 85, 64, .22); box-shadow: 0 0 0 3px rgba(255, 255, 255, .35), 0 0 40px rgba(228, 85, 64, .7); scale: 1.04; animation: none; }
+@keyframes iu-hit { 0%, 100% { box-shadow: 0 0 0 0 rgba(228, 85, 64, .0); } 50% { box-shadow: 0 0 0 10px rgba(228, 85, 64, .22); } }
+@media (min-width: 701px) and (min-aspect-ratio: 6/5) {
+  .iu-poster { display: block; }
+  .iu-final > .iu-head, .iu-final > .iu-cards, .iu-final > .iu-enter { visibility: hidden !important; }
+}
+/* teaser: glow, drifting dust, rotating sun, shimmering numbers */
+.tz-glow { position: absolute; left: 50%; top: 42%; width: min(900px, 120vw); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(228, 85, 64, .22), rgba(196, 152, 101, .1) 45%, transparent 70%); animation: tz-breathe 6s ease-in-out infinite; pointer-events: none; }
+@keyframes tz-breathe { 0%, 100% { scale: .9; opacity: .7; } 50% { scale: 1.08; opacity: 1; } }
+.tz-dust { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tz-dust i { position: absolute; bottom: -10px; width: var(--z); height: var(--z); border-radius: 50%; background: var(--golden); opacity: 0; animation: tz-rise var(--d) linear var(--s) infinite; }
+@keyframes tz-rise { 0% { translate: 0 0; opacity: 0; } 15% { opacity: .7; } 85% { opacity: .5; } 100% { translate: var(--x) -105vh; opacity: 0; } }
+.iu-teaser > :not(.tz-glow):not(.tz-dust) { position: relative; z-index: 1; } .iu-teaser > .tz-top.tz { position: absolute; z-index: 1; }
+.tz-sun { animation: tz-spin 40s linear infinite; filter: drop-shadow(0 0 12px rgba(196, 152, 101, .6)); } @keyframes tz-spin { to { rotate: 360deg; } }
+.tz-h .tzw { display: inline-block; } .tz-h em { position: relative; }
+.tz-h em::after { content: ''; position: absolute; left: 0; right: 0; bottom: .02em; height: 3px; border-radius: 3px; background: var(--ember); transform-origin: left; animation: tz-line 1.2s var(--ease) 3.4s both; } @keyframes tz-line { from { scale: 0 1; } }
+.iu-teaser .iu-count div { position: relative; overflow: hidden; animation: tz-box 3.2s ease-in-out infinite; }
+.iu-teaser .iu-count div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%); translate: -120% 0; animation: tz-shine 4.5s ease-in-out infinite; }
+.iu-teaser .iu-count div:nth-child(2)::after { animation-delay: .25s; } .iu-teaser .iu-count div:nth-child(3)::after { animation-delay: .5s; } .iu-teaser .iu-count div:nth-child(4)::after { animation-delay: .75s; }
+@keyframes tz-shine { 0%, 55% { translate: -120% 0; } 100% { translate: 120% 0; } }
+@keyframes tz-box { 0%, 100% { box-shadow: 0 0 0 rgba(228, 85, 64, 0); } 50% { box-shadow: 0 0 24px rgba(228, 85, 64, .22); } }
+.tz-form input:focus { outline: 0; border-color: var(--golden); box-shadow: 0 0 0 4px rgba(196, 152, 101, .18); }
+.tz-form button { transition: scale .25s, background-color .3s; } .tz-form button:hover { scale: 1.04; background: #d8ad78; } .tz-form button:active { scale: .97; }
+@media (prefers-reduced-motion: reduce) { .tz-glow, .tz-dust i, .tz-sun, .iu-teaser .iu-count div, .iu-teaser .iu-count div::after, .iu-hit { animation: none; } }

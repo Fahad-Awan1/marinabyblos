@@ -125,7 +125,20 @@ const markup = () => `
   </div>
   <div class="iu-box iu-s2"><img src="${IMG(2)}" alt=""></div>
   <div class="iu-spot"></div><div class="iu-beam"></div>
+  <div class="iu-teaser">
+    <div class="tz-glow"></div><div class="tz-dust">${Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 47) % 100}%;--d:${6 + (i * 13) % 9}s;--s:${(i * 29) % 7}s;--x:${(i % 5 - 2) * 18}px;--z:${2 + (i % 4)}px"></i>`).join("")}</div>
+    <p class="tz tz-top">Dubai Marina · 2027</p>
+    <svg class="tz tz-sun" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="9"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8M11.6 11.6l5.6 5.6M42.8 42.8l5.6 5.6M11.6 48.4l5.6-5.6M42.8 17.2l5.6-5.6"/></svg>
+    <h2 class="tz-h"><span class="tzw">Something</span> <span class="tzw">new</span> <span class="tzw">is</span> <span class="tzw"><em>rising</em></span> <span class="tzw">in</span> <span class="tzw">Dubai</span> <span class="tzw">Marina.</span></h2>
+    <p class="tz tz-p">Same shore. Same warm hearts. A whole new spirit. Our new name will be revealed soon.</p>
+    <div class="iu-count tz" aria-label="Countdown to the reveal, 1 March 2027">${["days","hours","minutes","seconds"].map((u) => `<div><b data-u="${u}">00</b><small>${u}</small></div>`).join("")}</div>
+    <p class="tz tz-date">The reveal: 1 March 2027, 8 PM</p>
+    <p class="tz tz-tag">Rooted. <i>·</i> Alive. <i>·</i> Coming soon.</p>
+    <form class="tz tz-form"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Get the first look</button></form>
+    <p class="tz tz-note">Sign up for an exclusive reveal-day offer · Already have a booking? Nothing changes. Book now at marinabybloshotel.com</p>
+  </div>
   <div class="iu-final">
+    <div class="iu-poster" aria-hidden="false"><img class="iu-poster__bg" decoding="sync" src="/img/coming-soon.jpg" alt=""><div class="iu-poster__box"><img decoding="sync" src="/img/coming-soon.jpg" alt="Coming soon: lobby enhancements, a new coffee shop lounge and a co-working space. A refreshed experience awaits at Leven Hotel, Dubai Marina."><button class="iu-hit" type="button" aria-label="Enter the hotel site"></button></div></div>
     <div class="iu-head">
       <h1 class="iu-h1" aria-label="Coming soon"><span class="w" aria-hidden="true">${[...'Coming'].map((c) => `<span class="c">${c}</span>`).join('')}</span> <span class="br"></span><span class="w" aria-hidden="true"><span class="c">S</span><span class="c o">${mark()}</span><span class="c o">${mark()}</span><span class="c">n</span></span></h1>
       <div class="iu-sub">A refreshed experience awaits<svg viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M4 14 C80 4 160 20 296 8"/></svg></div>
@@ -229,6 +242,9 @@ export function runIntro(pageReady = Promise.resolve()) {
   gsap.set(s2, { scale: 1.06 });
   gsap.set('.iu-h1 .c', { yPercent: 115 });
   gsap.set(O, { rotate: (i) => (i ? 180 : 0) });
+  gsap.set('.iu-teaser', { autoAlpha: 0 });
+  gsap.set('.iu-poster', { autoAlpha: 0 });
+  $('.tz-form').addEventListener('submit', (e) => { e.preventDefault(); location.href = 'mailto:reservation@marinabybloshotel.com?subject=Be%20the%20first%20to%20know&body=' + encodeURIComponent('Please keep me posted on the reveal: ' + e.target.querySelector('input').value); });
   gsap.set(['.iu-sub', '.iu-meta', '.iu-enter'], { autoAlpha: 0, y: 14 });
   gsap.set(cards, { autoAlpha: 0, y: 40 });
   gsap.set('.iu-more', { autoAlpha: 0 });
@@ -236,6 +252,12 @@ export function runIntro(pageReady = Promise.resolve()) {
   gsap.set(['.iu-stay', '.iu-cbrand'], { autoAlpha: 0 });
   gsap.set('.iu-stay--l', { x: -30 }); gsap.set('.iu-stay--r', { x: 30 });
 
+  // countdown to the reveal (1 March 2027, 8 PM)
+  const REVEAL = new Date(2027, 2, 1, 20, 0, 0).getTime();
+  const cd = {}; $$(".iu-count b").forEach((b) => { cd[b.dataset.u] = b; });
+  let cdOn = false; setTimeout(() => { cdOn = true; }, 2500);
+  const tick = () => { let t = Math.max(0, Math.floor((REVEAL - Date.now()) / 1000)); const v = { days: Math.floor(t / 86400), hours: Math.floor(t % 86400 / 3600), minutes: Math.floor(t % 3600 / 60), seconds: t % 60 }; for (const k in v) { const n = String(v[k]).padStart(2, "0"); if (cd[k].textContent !== n) { cd[k].textContent = n; if (cdOn) gsap.fromTo(cd[k], { yPercent: -45, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .45, ease: "back.out(2)" }); } } };
+  tick(); const cdTimer = setInterval(tick, 1000);
   const sunMoon = gsap.to(O, { rotate: '+=180', duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 1.2, paused: true });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
@@ -248,21 +270,17 @@ export function runIntro(pageReady = Promise.resolve()) {
     .to('.iu-drape--r', { clipPath: 'polygon(85% 0%, 100% 0%, 100% 100%, 87% 100%, 95% 52%)', '--fold': '22px', duration: 1.7, ease: 'expo.inOut' }, 'open')
     .to('.iu-pelmet', { yPercent: -100, duration: 1, ease: 'power3.in' }, 'open+=1.2')
     .to('.iu-curtain', { autoAlpha: 0, duration: .6 }, 'open+=1.7')
-    .to($$('.iu-lines .ln'), { strokeDashoffset: 0, duration: .8, stagger: .045, ease: 'power2.inOut' }, 'open+=.9')
-    .to(paper, { fillOpacity: 1, duration: .5, stagger: .045 }, 'open+=1.3')
-    .to(words, { clipPath: 'inset(0 0% 0 0)', duration: .8, stagger: .25, ease: 'power2.inOut' }, 'open+=1.3')
-    .to('.iu-handline .ln', { strokeDashoffset: 0, duration: .6 }, 'open+=2.1')
-    .addLabel('paint', 'open+=3.5')
-    .to(color, { clipPath: `circle(${reach}px at ${rx}px ${ry}px)`, duration: 1.7, ease: 'power2.inOut' }, 'paint')
-    .to('.iu-sketch', { opacity: 0, duration: 1.1 }, 'paint+=.6')
-    .to(s1, { scale: 1.05, duration: 2.4, ease: 'none' }, 'paint')
-    .addLabel('dark', 'paint+=2.2')
-    .to('.iu-blackout', { opacity: 1, duration: .35, ease: 'power2.in' }, 'dark')
-    .set(s1, { opacity: 0 }, 'dark+=.4').set([s2, '.iu-spot'], { opacity: 1 }, 'dark+=.4')
-    .to('.iu-blackout', { opacity: 0, duration: .08 }, 'dark+=.75').to('.iu-blackout', { opacity: .7, duration: .06 }, 'dark+=.85').to('.iu-blackout', { opacity: 0, duration: .5 }, 'dark+=.95')
-    .to('.iu-beam', { opacity: 1, duration: .5 }, 'dark+=.8')
-    .to(s2, { scale: 1, duration: 3, ease: 'power2.out' }, 'dark+=.4')
-    .set('.iu-final', { autoAlpha: 1 }, 'dark+=1')
+    .set(s1, { opacity: 0 }, 'open')
+    .to('.iu-teaser', { autoAlpha: 1, duration: .8 }, 'open+=.7')
+    .from('.tz-top, .tz-sun', { autoAlpha: 0, y: 24, duration: .9, stagger: .12 }, 'open+=1')
+    .from('.tz-h .tzw', { autoAlpha: 0, y: 34, filter: 'blur(10px)', duration: 1, stagger: .09, ease: 'expo.out' }, 'open+=1.3')
+    .from('.iu-teaser .tz:not(.tz-top):not(.tz-sun)', { autoAlpha: 0, y: 22, duration: .9, stagger: .14 }, 'open+=2')
+    .addLabel('dark', 'open+=7.2')
+    .set(s1, { opacity: 0 }, 'dark').set([s2, '.iu-spot', '.iu-beam'], { opacity: 1 }, 'dark')
+    .to(s2, { scale: 1, duration: 3, ease: 'power2.out' }, 'dark')
+    .set('.iu-final', { autoAlpha: 1 }, 'dark')
+    .to('.iu-poster', { autoAlpha: 1, duration: .9, ease: 'power1.inOut' }, 'dark')
+    .to('.iu-teaser', { autoAlpha: 0, duration: .9, ease: 'power1.inOut' }, 'dark')
     .to('.iu-h1 .c', { yPercent: 0, duration: 1.1, stagger: .045, ease: 'expo.out' }, 'dark+=1.05')
     .from(O, { scale: 0, rotate: '-=200', duration: 1.4, stagger: .1, ease: 'back.out(1.6)' }, 'dark+=1.3')
     .to('.iu-sub', { autoAlpha: 1, y: 0, duration: .7 }, 'dark+=1.8')
@@ -275,7 +293,7 @@ export function runIntro(pageReady = Promise.resolve()) {
   tl.timeScale(1.3);
 
   // the curtain waits for the page to finish setting up, and (at most 4 s) for the lobby photos, so it never opens on an empty stage
-  const photos = Promise.all([1, 2, 3].map((n) => { const i = new Image(); i.src = IMG(n); return i.decode().catch(() => {}); }));
+  const photos = Promise.all([IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg'].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }));
   const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 4000))]), pageReady]);
   tl.addPause('open-=.2', () => ready.then(() => tl.resume()));
 
@@ -286,13 +304,13 @@ export function runIntro(pageReady = Promise.resolve()) {
       el.classList.add('is-leaving');
       setTimeout(() => resolve({ quick: false }), 450);   // the hero starts its entrance while the iris closes
       setTimeout(() => {
-        tl.kill(); sunMoon.kill();
+        tl.kill(); sunMoon.kill(); clearInterval(cdTimer);
         removeEventListener('resize', layout);
         el.remove();
         showBar();
       }, 1150);
     };
-    $('.iu-enter').addEventListener('click', leave);
+    $$('.iu-enter, .iu-hit').forEach((b) => b.addEventListener('click', leave));
     $('.iu-skip').addEventListener('click', leave);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
   });

@@ -209,9 +209,9 @@
       <div class="rooms__track">
         <div class="rooms__intro">
           <p class="eyebrow">Rooms &amp; suites</p>
-          <h2 class="display">Rooms that define <em>the art of staying</em></h2>
+          <h2 class="display">Two ways <em>to stay</em></h2>
           <p class="rooms__lede">182 rooms and suites with city or marina views, in two styles: our newly renovated rooms, just opened, and our classic rooms in the hotel’s signature blue. Every room has high-speed Wi-Fi and 24/7 room service.</p>
-          <p class="rooms__jump"><a href="#room-group-new">Newly renovated</a><a href="#room-group-classic">Classic rooms</a></p>
+          <div class="rooms__tabs" role="tablist" aria-label="Show rooms"><button type="button" role="tab" data-filter="all" aria-selected="true">All rooms</button><button type="button" role="tab" data-filter="new" aria-selected="false">Newly renovated</button><button type="button" role="tab" data-filter="classic" aria-selected="false">Classic</button></div>
         </div>
         <div class="rooms__group rooms__group--new" id="room-group-new">
           <p class="eyebrow">Just opened</p>
@@ -317,6 +317,16 @@
         </div>
       </div>
       <div class="rooms__bar" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============ RELAUNCH OFFER (the offer itself comes from the hotel) ============ -->
+    <section class="relaunch" data-nav="dark" aria-label="Relaunch offer">
+      <div class="relaunch__text">
+        <p class="eyebrow">Relaunch offer</p>
+        <h2 class="display display--sm">Be among the first to stay in <em>our new rooms</em></h2>
+        <p>Book a renovated room and enjoy our relaunch offer. Details coming soon.</p>
+      </div>
+      <a class="btn btn--sun" href="https://marinabyblos.revchillbook.com/en/bookcore/availability/tomorrow/marinabyblos?roomtype=renovated" data-book-room="renovated:" data-magnetic>Claim the offer <i class="arrow" aria-hidden="true"></i></a>
     </section>
 
     <!-- ============ DINING (fanned cards) ============ -->

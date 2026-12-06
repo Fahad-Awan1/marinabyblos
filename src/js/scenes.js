@@ -16,8 +16,8 @@ export function initCollage() {
   const pin = root.querySelector('.collage__pin');
   const tiles = [...root.querySelectorAll('.tile')];
 
-  const night = { backgroundColor: '#0c2342', color: '#f1f4f8' };
-  const day = { backgroundColor: '#f1f4f8', color: '#0c2342' };
+  const night = { backgroundColor: '#0e293b', color: '#f6f0e9' };
+  const day = { backgroundColor: '#f6f0e9', color: '#0e293b' };
 
   gsap.matchMedia().add(BP, ({ conditions: { m } }) => {
     if (m) return collagePhone(root, pin, tiles, night, day);
@@ -124,7 +124,36 @@ export function initReel() {
 const flyTo = (y) => { if (scroll.lenis) scroll.lenis.scrollTo(y, { duration: 1.8 }); else window.scrollTo({ top: y, behavior: 'smooth' }); };
 
 // the rooms section scrolls sideways while pinned, so the target is worked out from its scroll trigger
+// All rooms / Newly renovated / Classic: hides the other cards, then the pinned track is measured again
+// scroll position (inside the pinned rooms section) at which an element sits at the left edge of the screen
+function roomsY(root, el) {
+  const track = root.querySelector('.rooms__track');
+  const st = ScrollTrigger.getAll().find((t) => t.trigger === root && t.pin);
+  if (!st) return root.getBoundingClientRect().top + window.scrollY;
+  if (!el) return st.start;
+  const distance = Math.max(0, track.scrollWidth - innerWidth);
+  const left = el.getBoundingClientRect().left - track.getBoundingClientRect().left;
+  const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const x = Math.min(distance, Math.max(0, left - gutter));
+  return st.start + (distance ? x / distance : 0) * (st.end - st.start);
+}
+
+export function setRoomFilter(f, go = false) {
+  const root = document.querySelector('[data-rooms]');
+  if (!root) return;
+  if (root.dataset.filter !== f) {
+    root.dataset.filter = f;
+    root.querySelectorAll('.rooms__tabs button').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === f)));
+    ScrollTrigger.refresh();
+  }
+  if (!go) return;
+  // take the visitor to that group of rooms (the heading of the group, or the first room for All rooms)
+  const target = f === 'all' ? null : root.querySelector(f === 'new' ? '.rooms__group--new' : '.rooms__group:not(.rooms__group--new)');
+  flyTo(roomsY(root, target));
+}
+
 export function goToRoom(id) {
+  setRoomFilter('all');
   const root = document.querySelector('[data-rooms]');
   const room = document.getElementById(id.startsWith('room-') ? id : `room-${id}`);
   if (!root || !room) return;
@@ -151,11 +180,32 @@ export function goToRoom(id) {
  * Rooms: pinned sideways scroll on every screen. Desktop cards are drawn by
  * WebGL (corner peel); phones get a light CSS 3D swing-in per card instead.
  */
+// The card text (badge, name, facts, Book button) can wrap to different heights, so the picture size is worked out from the real
+// text height: the tallest card must fit in the screen under the nav, whatever the screen size.
+function fitRooms(root) {
+  root.style.removeProperty('--card-h');
+  const bar = root.querySelector('.rooms__bar');
+  const cs = getComputedStyle(root);
+  const top = (parseFloat(cs.paddingTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 0);
+  const avail = innerHeight - top - (bar ? bar.offsetHeight + parseFloat(getComputedStyle(bar).marginTop) : 0) - 28;
+  const max = parseFloat(getComputedStyle(root.querySelector('.room')).width) * 3 / 4;
+  let h = max;
+  for (let i = 0; i < 6; i++) {
+    root.style.setProperty('--card-h', h + 'px');
+    const meta = Math.max(...[...root.querySelectorAll('.room')].filter((r) => r.offsetParent).map((r) => r.querySelector('.room__meta').offsetHeight));
+    const over = h + meta - avail;
+    if (Math.abs(over) < 3 || (over < 0 && i > 0)) break;
+    h = Math.min(max, Math.max(110, h - over));
+  }
+}
+
 export function initRooms() {
   const root = document.querySelector('[data-rooms]');
   if (!root) return;
+  ScrollTrigger.addEventListener('refreshInit', () => fitRooms(root));
+  fitRooms(root);
   // the Newly renovated / Classic links slide the pinned track to that group (not Lenis's own anchor jump)
-  root.querySelectorAll('.rooms__jump a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); goToRoom(a.hash.slice(1)); }));
+  root.querySelectorAll('.rooms__tabs button').forEach((t) => t.addEventListener('click', () => setRoomFilter(t.dataset.filter, true)));
   if (reduceMotion) return;
   const track = root.querySelector('.rooms__track');
   const bar = root.querySelector('.rooms__bar span');
