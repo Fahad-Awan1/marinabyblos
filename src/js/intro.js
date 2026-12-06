@@ -6,7 +6,7 @@ import { gsap, reduceMotion } from './gsap.js';
  *   2. it opens on the reception in grey, sketched over with workers: "something beautiful is being made"
  *   3. the painter's roller spreads the colour in
  *   4. lights out, a spotlight on the new lounge seats
- *   5. COMING S☉☾N (the O's are the Leven sun and moon), "A refreshed experience awaits",
+ *   5. COMING S☉☾N (the O's are the sun and moon logo; the name is not shown until it is approved), "A refreshed experience awaits",
  *      three cards of what is coming (lobby, coffee shop, co-working), Enter
  * It plays every time the site is opened, except when arriving from another page of the site.
  * "Skip" is there from the first second. Skipped entirely with reduced motion.
@@ -138,11 +138,11 @@ const markup = () => `
     <p class="tz tz-note">Sign up for an exclusive reveal-day offer · Already have a booking? Nothing changes. Book now at marinabybloshotel.com</p>
   </div>
   <div class="iu-final">
-    <div class="iu-poster" aria-hidden="false"><img class="iu-poster__bg" decoding="sync" src="/img/coming-soon.jpg" alt=""><div class="iu-poster__box"><img decoding="sync" src="/img/coming-soon.jpg" alt="Coming soon: lobby enhancements, a new coffee shop lounge and a co-working space. A refreshed experience awaits at Leven Hotel, Dubai Marina."><button class="iu-hit" type="button" aria-label="Enter the hotel site"></button></div></div>
+    <div class="iu-poster" aria-hidden="false"><img class="iu-poster__bg" decoding="sync" src="/img/coming-soon.jpg" alt=""><div class="iu-poster__box"><img decoding="sync" src="/img/coming-soon.jpg" alt="Coming soon: lobby enhancements, a new coffee shop lounge and a co-working space. A refreshed experience awaits at Marina Byblos Hotel, Dubai Marina."><button class="iu-hit" type="button" aria-label="Enter the hotel site"></button></div></div>
     <div class="iu-head">
       <h1 class="iu-h1" aria-label="Coming soon"><span class="w" aria-hidden="true">${[...'Coming'].map((c) => `<span class="c">${c}</span>`).join('')}</span> <span class="br"></span><span class="w" aria-hidden="true"><span class="c">S</span><span class="c o">${mark()}</span><span class="c o">${mark()}</span><span class="c">n</span></span></h1>
       <div class="iu-sub">A refreshed experience awaits<svg viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M4 14 C80 4 160 20 296 8"/></svg></div>
-      <p class="iu-meta">Leven Hotel · Dubai Marina</p>
+      <p class="iu-meta">Dubai Marina</p>
     </div>
     <div class="iu-cards">${CARDS.map((c) => `<figure class="iu-card"><div class="iu-card__img"><img src="${c.img}" alt="${c.alt}"></div><figcaption><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.icon]}</svg>${c.t}</figcaption></figure>`).join('')}<p class="iu-more">…and more on the way</p></div>
     <button class="iu-enter" type="button">Enter the hotel site <b>→</b></button>
@@ -153,10 +153,10 @@ const markup = () => `
     <div class="iu-pelmet"></div>
     <div class="iu-rings">
       <div class="iu-ring-wrap iu-ring-wrap--a"><div class="iu-ring" data-ring="Coming soon ✦ Coming soon ✦ "></div></div>
-      <div class="iu-ring-wrap iu-ring-wrap--b"><div class="iu-ring" data-ring="Leven ✦ Something new ✦ "></div></div>
+      <div class="iu-ring-wrap iu-ring-wrap--b"><div class="iu-ring" data-ring="Something new ✦ Dubai Marina ✦ "></div></div>
     </div>
     <span class="iu-stay iu-stay--l">Stay</span><span class="iu-stay iu-stay--r">tuned</span>
-    <div class="iu-cbrand">${mark()}<small>Leven Hotel</small></div>
+    <div class="iu-cbrand">${mark()}</div>
   </div>
   <button class="iu-skip" type="button">Skip <b>→</b></button>`;
 

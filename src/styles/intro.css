@@ -123,7 +123,7 @@ html:not(.js) .intro, .is-returning .intro { display: none; }
 }
 
 /* the reminder bar that stays on the site after the intro */
-.bar { position: fixed; z-index: 44; left: 0; right: 0; top: 0; height: var(--bar-h); display: flex; align-items: center; overflow: hidden; background: var(--ember); color: #0b2d52; font-weight: 600; pointer-events: none; transform: translateY(-100%); transition: transform .9s var(--ease); }
+.bar { position: fixed; z-index: 44; left: 0; right: 0; top: 0; height: var(--bar-h); display: flex; align-items: center; overflow: hidden; background: var(--ember); color: #0f3f78; font-weight: 600; pointer-events: none; transform: translateY(-100%); transition: transform .9s var(--ease); }
 .bar.is-on { transform: none; }
 .bar__row { display: flex; width: max-content; animation: bar-run 34s linear infinite; font-family: var(--cond); text-transform: uppercase; font-size: 15px; white-space: nowrap; }
 .bar__row span { padding: 0 .9em; display: inline-flex; align-items: center; gap: .9em; } .bar__row i { font-style: normal; font-size: .7em; }

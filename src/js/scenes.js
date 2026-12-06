@@ -17,7 +17,7 @@ export function initCollage() {
   const tiles = [...root.querySelectorAll('.tile')];
 
   const night = { backgroundColor: '#16539b', color: '#f7fafd' };
-  const day = { backgroundColor: '#f7fafd', color: '#0b2d52' };
+  const day = { backgroundColor: '#f7fafd', color: '#16539b' };
 
   gsap.matchMedia().add(BP, ({ conditions: { m } }) => {
     if (m) return collagePhone(root, pin, tiles, night, day);
