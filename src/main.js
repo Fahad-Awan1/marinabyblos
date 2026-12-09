@@ -6,7 +6,7 @@ import { prepareHero, heroIntro } from './js/hero.js';
 import { initNav } from './js/nav.js';
 import { initCursor } from './js/cursor.js';
 import { initBooking } from './js/booking.js';
-import { initReveals } from './js/reveals.js';
+import { initReveals, revealSteps } from './js/reveals.js';
 import { initCollage, initReel, initRooms, initDining } from './js/scenes.js';
 import { initMarquees } from './js/marquee.js';
 import { initStory } from './js/story.js';
@@ -42,13 +42,14 @@ const AUTO_REFRESH = 'visibilitychange,DOMContentLoaded,load,resize';
 if (!quick) ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,resize' });
 const pageReady = new Promise((done) => {
   if (quick) { setup.forEach((f) => f()); done(); return; }
+  setup.splice(setup.indexOf(initReveals), 1, ...revealSteps());
   let i = 0;
   // give the browser a breath between steps; a message (unlike setTimeout) is not held back to once a
   // second when the tab is in the background, so the intro never waits long on the setup
   const pause = (fn) => { const c = new MessageChannel(); c.port1.onmessage = fn; c.port2.postMessage(0); };
-  const step = () => { setup[i++](); if (i < setup.length) pause(step); else { ScrollTrigger.refresh(); done(); } };
-  // after the rings have grown in; the poster-only intro has no rings, so it starts at once
-  setTimeout(step, document.documentElement.classList.contains('intro-poster-only') ? 0 : 1000);
+  const step = () => { setup[i++](); if (i < setup.length) pause(step); else document.fonts.ready.then(() => { ScrollTrigger.refresh(); done(); }); };   // measured with the real fonts
+  // at once: the rings grow in and spin on the compositor, so the setup underneath does not stutter them
+  pause(step);
 });
 const intro = runIntro(pageReady);
 

@@ -54,6 +54,14 @@ html:not(.js) .intro, .is-returning .intro { display: none; }
 .iu-stay--l { left: 12vw; } .iu-stay--r { right: 12vw; }
 .iu-cbrand { position: absolute; z-index: 4; left: 50%; bottom: 6vh; translate: -50% 0; display: grid; justify-items: center; gap: 6px; }
 .iu-cbrand .mark { width: 40px; height: 44px; }
+/* the rings, "Stay tuned" and the logo grow in on the compositor (opacity and transform only), so they stay
+   smooth while the page sets itself up underneath; the intro script fades them out later */
+.iu-rings { animation: iu-grow 1.08s cubic-bezier(.16, 1, .3, 1) .12s backwards; }
+.iu-stay { animation: iu-in .85s cubic-bezier(.215, .61, .355, 1) .38s backwards; }
+.iu-stay--l { --from: -30px; } .iu-stay--r { --from: 30px; animation-delay: .46s; }
+.iu-cbrand { animation: iu-in .7s cubic-bezier(.215, .61, .355, 1) .54s backwards; }
+@keyframes iu-grow { from { opacity: 0; scale: .6; } }
+@keyframes iu-in { from { opacity: 0; transform: translateX(var(--from, 0)); } }
 .iu-cbrand small { font-size: 11px; letter-spacing: .5em; text-transform: uppercase; opacity: .8; }
 
 /* the reveal */

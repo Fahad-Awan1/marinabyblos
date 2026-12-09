@@ -258,9 +258,6 @@ export function runIntro(pageReady = Promise.resolve()) {
   gsap.set(['.iu-sub', '.iu-meta', '.iu-enter'], { autoAlpha: 0, y: 14 });
   gsap.set(cards, { autoAlpha: 0, y: 40 });
   gsap.set('.iu-more', { autoAlpha: 0 });
-  gsap.set('.iu-rings', { autoAlpha: 0, scale: .6 });
-  gsap.set(['.iu-stay', '.iu-cbrand'], { autoAlpha: 0 });
-  gsap.set('.iu-stay--l', { x: -30 }); gsap.set('.iu-stay--r', { x: 30 });
 
   // countdown to the reveal (1 March 2027, 8 PM)
   const REVEAL = new Date(2027, 2, 1, 20, 0, 0).getTime();
@@ -271,9 +268,7 @@ export function runIntro(pageReady = Promise.resolve()) {
   const sunMoon = gsap.to(O, { rotate: '+=180', duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 1.2, paused: true });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .to('.iu-rings', { autoAlpha: 1, scale: 1, duration: 1.4, ease: 'expo.out' }, .15)
-    .to('.iu-stay', { autoAlpha: 1, x: 0, duration: 1.1, stagger: .1 }, .5)
-    .to('.iu-cbrand', { autoAlpha: 1, duration: .9 }, .7)
+    // the rings, "Stay tuned" and the logo grow in with CSS (intro.css), on the compositor
     .addLabel('open', 2.3)
     .to(['.iu-rings', '.iu-stay', '.iu-cbrand'], { autoAlpha: 0, scale: (i) => (i ? 1 : 1.25), duration: .6, ease: 'power2.in' }, 'open-=.2')
     // where the curtain opened: the dark lifts off the first-look poster
@@ -307,8 +302,10 @@ export function runIntro(pageReady = Promise.resolve()) {
     .add(() => sunMoon.play());
   tl.timeScale(1.3);
 
-  // the rings wait for the page to finish setting up, and (at most 4 s) for the photos and the font, so the poster never opens half-loaded
-  const photos = Promise.all([...new Set([IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg', ...posterImages(POSTER)])].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }).concat(document.fonts.ready));
+  // the rings wait for the page to finish setting up, and (at most 2.5 s) for the poster's photos and the font, so the poster never opens half-loaded
+  const load = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+  const photos = Promise.all(posterImages(POSTER).map(load).concat(document.fonts.ready));
+  [IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg'].forEach((src) => { new Image().src = src; });
   const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 2500))]), pageReady]);
   // the poster measures itself while the rings still turn (they spin on the compositor), and moves a frame later
   tl.addPause('open-=.2', () => ready.then(() => { first.prepare(); requestAnimationFrame(() => requestAnimationFrame(() => tl.resume())); }));
