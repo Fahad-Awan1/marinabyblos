@@ -1,12 +1,20 @@
 import { gsap, reduceMotion } from './gsap.js';
+import { mountPoster, posterImages } from './intro-poster.js';
+
+// two ways to open the site, chosen by the URL (two options for the client):
+//   default         the full intro: rings, the first-look poster (?intro=collage: the collage), teaser, COMING SOON
+//   ?intro=poster   only the ribbon poster, then the site
+const INTRO = new URLSearchParams(location.search).get('intro');
+const POSTER_ONLY = INTRO === 'poster';
+const POSTER = INTRO === 'collage' ? 'collage' : 'ribbon';
+const loadImg = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
 
 /*
  * Intro "The Unveiling" (the hotel's lobby is being redone):
- *   1. a velvet curtain with two turning rings of words, "Stay ... tuned"
- *   2. it opens on the reception in grey, sketched over with workers: "something beautiful is being made"
- *   3. the painter's roller spreads the colour in
- *   4. lights out, a spotlight on the new lounge seats
- *   5. COMING S☉☾N (the O's are the sun and moon logo; the name is not shown until it is approved), "A refreshed experience awaits",
+ *   1. two turning rings of words on the dark, "Stay ... tuned"
+ *   2. the dark lifts off the first-look poster (src/js/intro-poster.js: the ribbon, or the collage)
+ *   3. the teaser: "Something new is rising", the countdown
+ *   4. COMING S☉☾N (the O's are the sun and moon logo; the name is not shown until it is approved), "A refreshed experience awaits",
  *      three cards of what is coming (lobby, coffee shop, co-working), Enter
  * It plays every time the site is opened, except when arriving from another page of the site.
  * "Skip" is there from the first second. Skipped entirely with reduced motion.
@@ -147,10 +155,9 @@ const markup = () => `
     <div class="iu-cards">${CARDS.map((c) => `<figure class="iu-card"><div class="iu-card__img"><img src="${c.img}" alt="${c.alt}"></div><figcaption><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.icon]}</svg>${c.t}</figcaption></figure>`).join('')}<p class="iu-more">…and more on the way</p></div>
     <button class="iu-enter" type="button">Enter the hotel site <b>→</b></button>
   </div>
+  <div class="iu-first"></div>
   <div class="iu-blackout"></div>
   <div class="iu-curtain">
-    <div class="iu-drape iu-drape--l"></div><div class="iu-drape iu-drape--r"></div>
-    <div class="iu-pelmet"></div>
     <div class="iu-rings">
       <div class="iu-ring-wrap iu-ring-wrap--a"><div class="iu-ring" data-ring="Coming soon ✦ Coming soon ✦ "></div></div>
       <div class="iu-ring-wrap iu-ring-wrap--b"><div class="iu-ring" data-ring="Something new ✦ Dubai Marina ✦ "></div></div>
@@ -177,11 +184,14 @@ export function runIntro(pageReady = Promise.resolve()) {
     showBar();
     return Promise.resolve({ quick: true });
   }
+  if (POSTER_ONLY) return posterOnly(el, pageReady);
   el.innerHTML = markup();
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
   const room = $('.iu-room'), sketch = $('.iu-sketch');
   const s1 = $('.iu-s1'), s2 = $('.iu-s2'), color = $('.iu-color'), handline = $('.iu-handline');
   const cards = $$('.iu-card');
+  let leaveNow = () => {};
+  const first = mountPoster($('.iu-first'), POSTER, () => leaveNow());
 
   // keep each photo (and the sketch drawn on it) covering the screen, centred on what matters
   const place = (box, fx, fy) => {
@@ -266,16 +276,21 @@ export function runIntro(pageReady = Promise.resolve()) {
     .to('.iu-cbrand', { autoAlpha: 1, duration: .9 }, .7)
     .addLabel('open', 2.3)
     .to(['.iu-rings', '.iu-stay', '.iu-cbrand'], { autoAlpha: 0, scale: (i) => (i ? 1 : 1.25), duration: .6, ease: 'power2.in' }, 'open-=.2')
-    .to('.iu-drape--l', { clipPath: 'polygon(0% 0%, 15% 0%, 5% 52%, 13% 100%, 0% 100%)', '--fold': '22px', duration: 1.7, ease: 'expo.inOut' }, 'open')
-    .to('.iu-drape--r', { clipPath: 'polygon(85% 0%, 100% 0%, 100% 100%, 87% 100%, 95% 52%)', '--fold': '22px', duration: 1.7, ease: 'expo.inOut' }, 'open')
-    .to('.iu-pelmet', { yPercent: -100, duration: 1, ease: 'power3.in' }, 'open+=1.2')
-    .to('.iu-curtain', { autoAlpha: 0, duration: .6 }, 'open+=1.7')
+    // where the curtain opened: the dark lifts off the first-look poster
     .set(s1, { opacity: 0 }, 'open')
-    .to('.iu-teaser', { autoAlpha: 1, duration: .8 }, 'open+=.7')
-    .from('.tz-top, .tz-sun', { autoAlpha: 0, y: 24, duration: .9, stagger: .12 }, 'open+=1')
-    .from('.tz-h .tzw', { autoAlpha: 0, y: 34, filter: 'blur(10px)', duration: 1, stagger: .09, ease: 'expo.out' }, 'open+=1.3')
-    .from('.iu-teaser .tz:not(.tz-top):not(.tz-sun)', { autoAlpha: 0, y: 22, duration: .9, stagger: .14 }, 'open+=2')
-    .addLabel('dark', 'open+=7.2')
+    .set('.iu-first', { autoAlpha: 1 }, 'open')
+    .add(() => first.play(), 'open')
+    .fromTo('.iu-curtain', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, 'open')
+    .set('.iu-curtain', { autoAlpha: 0 }, 'open+=1.2')
+    // then the teaser, as before
+    .addLabel('tease', 'open+=9')
+    .to('.iu-first', { autoAlpha: 0, duration: .9, ease: 'power1.inOut' }, 'tease')
+    .add(() => first.stop(), 'tease+=1')
+    .to('.iu-teaser', { autoAlpha: 1, duration: .8 }, 'tease')
+    .from('.tz-top, .tz-sun', { autoAlpha: 0, y: 24, duration: .9, stagger: .12 }, 'tease+=.3')
+    .from('.tz-h .tzw', { autoAlpha: 0, y: 34, duration: 1, stagger: .09, ease: 'expo.out' }, 'tease+=.6')
+    .from('.iu-teaser .tz:not(.tz-top):not(.tz-sun)', { autoAlpha: 0, y: 22, duration: .9, stagger: .14 }, 'tease+=1.3')
+    .addLabel('dark', 'tease+=6')
     .set(s1, { opacity: 0 }, 'dark').set([s2, '.iu-spot', '.iu-beam'], { opacity: 1 }, 'dark')
     .to(s2, { scale: 1, duration: 3, ease: 'power2.out' }, 'dark')
     .set('.iu-final', { autoAlpha: 1 }, 'dark')
@@ -292,10 +307,11 @@ export function runIntro(pageReady = Promise.resolve()) {
     .add(() => sunMoon.play());
   tl.timeScale(1.3);
 
-  // the curtain waits for the page to finish setting up, and (at most 4 s) for the lobby photos, so it never opens on an empty stage
-  const photos = Promise.all([IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg'].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }));
+  // the rings wait for the page to finish setting up, and (at most 4 s) for the photos and the font, so the poster never opens half-loaded
+  const photos = Promise.all([...new Set([IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg', ...posterImages(POSTER)])].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }).concat(document.fonts.ready));
   const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 4000))]), pageReady]);
-  tl.addPause('open-=.2', () => ready.then(() => tl.resume()));
+  // the poster measures itself while the rings still turn (they spin on the compositor), and moves a frame later
+  tl.addPause('open-=.2', () => ready.then(() => { first.prepare(); requestAnimationFrame(() => requestAnimationFrame(() => tl.resume())); }));
 
   return new Promise((resolve) => {
     let done = false;
@@ -304,14 +320,42 @@ export function runIntro(pageReady = Promise.resolve()) {
       el.classList.add('is-leaving');
       setTimeout(() => resolve({ quick: false }), 450);   // the hero starts its entrance while the iris closes
       setTimeout(() => {
-        tl.kill(); sunMoon.kill(); clearInterval(cdTimer);
+        tl.kill(); sunMoon.kill(); clearInterval(cdTimer); first.stop();
         removeEventListener('resize', layout);
         el.remove();
         showBar();
       }, 1150);
     };
+    leaveNow = leave;
     $$('.iu-enter, .iu-hit').forEach((b) => b.addEventListener('click', leave));
     $('.iu-skip').addEventListener('click', leave);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
+  });
+}
+
+// Option 2: only the ribbon poster. While the page sets itself up the poster shows its logo on sand; it makes
+// its entrance once that and its photos are ready, and leaves for the site on Enter, Skip, the logo or Escape.
+function posterOnly(el, pageReady) {
+  el.innerHTML = '<div class="iu-first"></div><button class="iu-skip" type="button">Skip <b>→</b></button>';
+  const box = el.querySelector('.iu-first');
+  let leaveNow = () => {};
+  const first = mountPoster(box, 'ribbon', () => leaveNow());
+  gsap.set(box, { autoAlpha: 1 });
+  const photos = Promise.all(posterImages('ribbon').map(loadImg).concat(document.fonts.ready));
+  Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 3000))]), pageReady]).then(() => {
+    first.prepare();
+    requestAnimationFrame(() => requestAnimationFrame(() => first.play()));
+  });
+  return new Promise((resolve) => {
+    let done = false;
+    const leave = () => {
+      if (done) return; done = true;
+      el.classList.add('is-leaving');
+      setTimeout(() => resolve({ quick: false }), 450);   // the hero starts its entrance while the iris closes
+      setTimeout(() => { first.stop(); el.remove(); showBar(); }, 1150);
+    };
+    leaveNow = leave;
+    el.querySelector('.iu-skip').addEventListener('click', leave);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
   });
 }

@@ -15,6 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/main.css">
   <link rel="stylesheet" href="/src/styles/intro.css">
+  <link rel="stylesheet" href="/src/styles/intro-poster.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,12 +45,12 @@
     ]
   }
   </script>
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__mbh)document.documentElement.classList.remove("js")},5000);try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType('navigation')[0].type!=='reload')document.documentElement.classList.add('is-returning')}catch(e){}</script>
+  <script>document.documentElement.classList.add("js");if(/[?&]intro=poster/.test(location.search))document.documentElement.classList.add("intro-poster-only");setTimeout(function(){if(!window.__mbh)document.documentElement.classList.remove("js")},5000);try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType('navigation')[0].type!=='reload')document.documentElement.classList.add('is-returning')}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ INTRO: the torch finds the door (built by src/js/intro.js) ============ -->
+  <!-- ============ INTRO: rings, the first-look poster, the teaser, COMING SOON (built by src/js/intro.js) ============ -->
   <div class="intro" role="dialog" aria-label="Coming soon at Marina Byblos Hotel"></div>
   <div class="bar" role="status"></div>
 

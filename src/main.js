@@ -36,25 +36,38 @@ const setup = [
 ];
 const introEl = document.querySelector('.intro');
 const quick = reduceMotion || !introEl || getComputedStyle(introEl).display === 'none';
+// while the intro plays, ScrollTrigger must not re-measure the whole page by itself (the window's load
+// event lands mid-intro); the page is measured once while the rings still cover it, and again after the intro
+const AUTO_REFRESH = 'visibilitychange,DOMContentLoaded,load,resize';
+if (!quick) ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,resize' });
 const pageReady = new Promise((done) => {
   if (quick) { setup.forEach((f) => f()); done(); return; }
   let i = 0;
-  const step = () => { setup[i++](); if (i < setup.length) setTimeout(step, 0); else done(); };
-  setTimeout(step, 1500);   // after the rings have grown in
+  const step = () => { setup[i++](); if (i < setup.length) setTimeout(step, 0); else { ScrollTrigger.refresh(); done(); } };
+  // after the rings have grown in; the poster-only intro has no rings, so it starts at once
+  setTimeout(step, document.documentElement.classList.contains('intro-poster-only') ? 0 : 1500);
 });
 const intro = runIntro(pageReady);
 
-// WebGL is desktop-only and loaded on demand so it never blocks first paint.
-if (finePointer && !reduceMotion && window.innerWidth > 900) {
-  const load = () => import('./js/gl/images.js').then((m) => m.initGLImages(document.querySelector('.gl')));
-  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2500 });
-  else setTimeout(load, 1200);
-}
+// idle work: run when the browser has a moment
+const idle = (fn, timeout) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout }) : setTimeout(fn, timeout / 2));
+
+// WebGL is desktop-only and loaded on demand so it never blocks first paint. With the intro it waits until
+// the intro is gone, so its setup (shaders, picture uploads) never lands in the middle of the intro's motion.
+const loadGL = () => {
+  if (!finePointer || reduceMotion || window.innerWidth <= 900) return;
+  idle(() => import('./js/gl/images.js').then((m) => m.initGLImages(document.querySelector('.gl'))), 2500);
+};
+if (quick) loadGL();
 
 Promise.all([intro, pageReady]).then(([info]) => {
   heroIntro(info);
   startScroll();
-  ScrollTrigger.refresh();
+  if (info.quick) ScrollTrigger.refresh();
+  else {
+    // after the iris has closed, so the re-measure does not stutter it; the page was measured once already
+    setTimeout(() => { ScrollTrigger.config({ autoRefreshEvents: AUTO_REFRESH }); ScrollTrigger.refresh(); loadGL(); }, 900);
+  }
   // the concierge chat loads on its own, after the page is up
   const loadChat = () => import('./js/chat.js').then((c) => c.initChat());
   if ('requestIdleCallback' in window) requestIdleCallback(loadChat, { timeout: 3000 });
