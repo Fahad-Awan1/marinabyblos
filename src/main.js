@@ -43,9 +43,12 @@ if (!quick) ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMConte
 const pageReady = new Promise((done) => {
   if (quick) { setup.forEach((f) => f()); done(); return; }
   let i = 0;
-  const step = () => { setup[i++](); if (i < setup.length) setTimeout(step, 0); else { ScrollTrigger.refresh(); done(); } };
+  // give the browser a breath between steps; a message (unlike setTimeout) is not held back to once a
+  // second when the tab is in the background, so the intro never waits long on the setup
+  const pause = (fn) => { const c = new MessageChannel(); c.port1.onmessage = fn; c.port2.postMessage(0); };
+  const step = () => { setup[i++](); if (i < setup.length) pause(step); else { ScrollTrigger.refresh(); done(); } };
   // after the rings have grown in; the poster-only intro has no rings, so it starts at once
-  setTimeout(step, document.documentElement.classList.contains('intro-poster-only') ? 0 : 1500);
+  setTimeout(step, document.documentElement.classList.contains('intro-poster-only') ? 0 : 1000);
 });
 const intro = runIntro(pageReady);
 

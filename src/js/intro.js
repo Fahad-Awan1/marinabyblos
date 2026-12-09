@@ -283,14 +283,14 @@ export function runIntro(pageReady = Promise.resolve()) {
     .fromTo('.iu-curtain', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, 'open')
     .set('.iu-curtain', { autoAlpha: 0 }, 'open+=1.2')
     // then the teaser, as before
-    .addLabel('tease', 'open+=9')
+    .addLabel('tease', 'open+=5.5')   // the poster stays about 4 s
     .to('.iu-first', { autoAlpha: 0, duration: .9, ease: 'power1.inOut' }, 'tease')
     .add(() => first.stop(), 'tease+=1')
     .to('.iu-teaser', { autoAlpha: 1, duration: .8 }, 'tease')
     .from('.tz-top, .tz-sun', { autoAlpha: 0, y: 24, duration: .9, stagger: .12 }, 'tease+=.3')
     .from('.tz-h .tzw', { autoAlpha: 0, y: 34, duration: 1, stagger: .09, ease: 'expo.out' }, 'tease+=.6')
     .from('.iu-teaser .tz:not(.tz-top):not(.tz-sun)', { autoAlpha: 0, y: 22, duration: .9, stagger: .14 }, 'tease+=1.3')
-    .addLabel('dark', 'tease+=6')
+    .addLabel('dark', 'tease+=4.5')   // the teaser and countdown about 3.5 s
     .set(s1, { opacity: 0 }, 'dark').set([s2, '.iu-spot', '.iu-beam'], { opacity: 1 }, 'dark')
     .to(s2, { scale: 1, duration: 3, ease: 'power2.out' }, 'dark')
     .set('.iu-final', { autoAlpha: 1 }, 'dark')
@@ -309,7 +309,7 @@ export function runIntro(pageReady = Promise.resolve()) {
 
   // the rings wait for the page to finish setting up, and (at most 4 s) for the photos and the font, so the poster never opens half-loaded
   const photos = Promise.all([...new Set([IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg', ...posterImages(POSTER)])].map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }).concat(document.fonts.ready));
-  const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 4000))]), pageReady]);
+  const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 2500))]), pageReady]);
   // the poster measures itself while the rings still turn (they spin on the compositor), and moves a frame later
   tl.addPause('open-=.2', () => ready.then(() => { first.prepare(); requestAnimationFrame(() => requestAnimationFrame(() => tl.resume())); }));
 
