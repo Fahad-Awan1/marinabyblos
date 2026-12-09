@@ -89,9 +89,12 @@ function ribbon(el, life) {
     const sw = Math.max(34, Math.min(70, 58 * Math.min(W / 1600, H / 900) * 1.15));
     path.setAttribute('stroke-width', sw);
     ribText.setAttribute('font-size', (sw * .36).toFixed(1));
-    // on phones the ribbon stays between the card and SOON, clear of the text below
+    // on phones the ribbon runs from the middle of COMING down to just above "Also on the way" (or the
+    // paragraph), so it shows between the words and the card and beside SOON, but never crosses the text below
     if (W < 760) {
-      const top = lookEl.offsetTop - 30, bot = soonEl.offsetTop + soonEl.offsetHeight * .7;
+      const wordL = $('.ipw-word--l'), also = $('.ipw-also');
+      const below = also.offsetParent ? also : $('.ipw-bottom');
+      const top = wordL.offsetTop + wordL.offsetHeight * .5, bot = below.offsetTop - sw * .6;
       yMap = (y) => top + (y - 40) / 820 * (bot - top);
     } else yMap = (y) => y * H / 900;
     path.setAttribute('d', ribD(flowT));
@@ -118,6 +121,7 @@ function ribbon(el, life) {
     .from($$('.ipw-also figure'), { y: 40, rotation: (i) => (i ? 6 : -6), duration: 1.4, stagger: .12 }, 1.2)
     .from([...$$('.ip-eyebrow'), $('.ipw-clock'), ...$$('.ipw-bottom > *')], { y: 16, opacity: 0, duration: 1, stagger: .08 }, 1.4)
     .add(() => { gsap.set(path, { strokeDasharray: 'none' }); startFlow(); runBar(); }, 2.3)
+    .add(() => breathe(), 2.8)
     .to(ribText, { opacity: 1, duration: 1.2, ease: 'power2.out' }, 2.3);
   life.tween(intro);
 
@@ -162,8 +166,9 @@ function ribbon(el, life) {
   lookEl.addEventListener('click', next);
   lookEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
 
-  // the side photos keep a slow breath of their own
-  $$('.ipw-also figure').forEach((f, i) => life.tween(gsap.to(f, { y: i ? 8 : -8, rotation: i ? 1.2 : -1.2, duration: 4 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.6 })));
+  // the side photos keep a slow breath of their own, from the moment their entrance has finished
+  // (started any earlier, it would take their entrance's tilted starting pose as its rest)
+  const breathe = () => $$('.ipw-also figure').forEach((f, i) => life.tween(gsap.to(f, { y: i ? 6 : -6, rotation: i ? 1 : -1, duration: 4 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 })));
 
   // depth: the card tilts toward the mouse, the words and side photos drift; the dot says "Next" over the card
   const cursor = $('.ip-cur');
