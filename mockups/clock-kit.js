@@ -3,8 +3,8 @@
 // touch past and settles, like a real second hand; the ray it lands on lights up. Same motion as the live intro
 // (a tick every 0.6 s), so only the look changes between the options. Not part of the site build.
 
-const DOME = 'M672 540V521A128 128 0 0 1 928 521V540H883V521A83 83 0 0 0 717 521V540Z';
-const BODY = 'M407 500H717V540H407ZM883 500H1193V540H883ZM407 595H717A83 83 0 0 0 883 595H1193A393 393 0 0 1 407 595ZM438.2 625H691.1A113 113 0 0 0 908.9 625H1161.8A363 363 0 0 1 438.2 625Z';
+export const DOME = 'M672 540V521A128 128 0 0 1 928 521V540H883V521A83 83 0 0 0 717 521V540Z';
+export const BODY = 'M407 500H717V540H407ZM883 500H1193V540H883ZM407 595H717A83 83 0 0 0 883 595H1193A393 393 0 0 1 407 595ZM438.2 625H691.1A113 113 0 0 0 908.9 625H1161.8A363 363 0 0 1 438.2 625Z';
 const NS = 'http://www.w3.org/2000/svg';
 const pt = (deg, r) => { const a = deg * Math.PI / 180; return [(800 + r * Math.cos(a)).toFixed(1), (521 - r * Math.sin(a)).toFixed(1)]; };
 const line = (deg, r1, r2) => { const [x1, y1] = pt(deg, r1), [x2, y2] = pt(deg, r2); return { x1, y1, x2, y2 }; };

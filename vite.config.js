@@ -90,6 +90,7 @@ export default defineConfig({
         clock1: 'mockups/clock-1-ember-night.html',
         clock2: 'mockups/clock-2-sand-sunset.html',
         clock3: 'mockups/clock-3-letter-by-letter.html',
+        clock4: 'mockups/clock-4-living-mark.html',
       },
     },
   },

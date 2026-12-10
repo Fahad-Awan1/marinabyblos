@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock screen 4 · The living mark</title>
+<link rel="stylesheet" href="./clock-kit.css">
+<style>
+  /* Option 4, the living mark, from the brand guideline ("A brand that moves with the day"): no hand, no dial.
+     The mark itself is the clock. It ticks round in eighths, three hours a tick, from 06:00 morning (upright)
+     through 12:00 day, 18:00 sunset (upside down) and 00:00 night, back to morning; nothing added, nothing removed.
+     The guideline's look: Bark, the mark in Terracotta, the words in cream; the row of small marks underneath is
+     the guideline's grid, lighting up as the day goes round. */
+  .screen { background: var(--bark); color: var(--cream); }
+  .stack { position: relative; z-index: 2; display: grid; justify-items: center; }
+  .mark { width: min(40vh, 66vw); height: auto; overflow: visible; }
+  .mark .ray { fill: none; stroke: var(--terracotta); stroke-width: 40; }
+  .mark .solid { fill: var(--terracotta); }
+  .mark g { transform-box: view-box; transform-origin: 800px 558px; }
+  .time { margin-top: clamp(14px, 3vh, 30px); font-size: clamp(2.6rem, 6.4vw, 4.8rem); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+  .part { margin-top: 8px; height: 1.2em; font-size: clamp(12px, 1.2vw, 14px); letter-spacing: .14em; text-transform: uppercase; color: var(--cream); opacity: .85; }
+  .time span, .part span { display: inline-block; }
+  .row { display: flex; gap: clamp(10px, 1.8vw, 22px); margin-top: clamp(22px, 5vh, 52px); }
+  .row svg { width: clamp(26px, 3vw, 42px); height: auto; overflow: visible; opacity: .22; transition: opacity .4s; }
+  .row svg.on { opacity: 1; }
+  .row .ray { fill: none; stroke: var(--terracotta); stroke-width: 40; }
+  .row .solid { fill: var(--terracotta); }
+  .row g { transform-box: view-box; transform-origin: 800px 558px; }
+  .head { position: absolute; z-index: 3; left: clamp(20px, 5vw, 64px); top: clamp(20px, 4.4vh, 44px); font: italic 400 clamp(1.6rem, 3vw, 2.6rem)/1.05 var(--serif); color: var(--cream); }
+  .skip { color: var(--cream); }
+  @media (max-width: 760px) { .head { top: 22px; font-size: 1.5rem; } .row { gap: 8px; } }
+</style>
+</head>
+<body>
+<main class="screen">
+  <p class="head">Stay tuned</p>
+  <span class="skip">Skip →</span>
+  <div class="stack">
+    <svg class="mark" viewBox="365 123 870 870" aria-hidden="true"><g id="mark"></g></svg>
+    <p class="time"><span id="time">06:00</span></p>
+    <p class="part"><span id="part">Morning</span></p>
+    <div class="row" id="row"></div>
+  </div>
+</main>
+<script type="module">
+  import { DOME, BODY } from './clock-kit.js';
+  // the mark, drawn once; the rays fan from 162 to 18 degrees around the sun's centre (800 521)
+  const rays = Array.from({ length: 9 }, (_, k) => {
+    const a = (162 - 18 * k) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return `<path class="ray" d="M${800 + 128 * c} ${521 - 128 * s}L${800 + 393 * c} ${521 - 393 * s}"/>`;
+  }).join('');
+  const shape = `${rays}<path class="solid" d="${DOME}"/><path class="solid" fill-rule="evenodd" d="${BODY}"/>`;
+  const mark = document.getElementById('mark');
+  mark.innerHTML = shape;
+
+  // the guideline's grid: the same mark in its nine positions round the day
+  const row = document.getElementById('row');
+  row.innerHTML = Array.from({ length: 9 }, (_, i) => `<svg viewBox="365 123 870 870" aria-hidden="true"><g style="transform: rotate(${i * 45}deg)">${shape}</g></svg>`).join('');
+  const smalls = [...row.children];
+
+  // eight ticks of 45 degrees, three hours each, back to morning
+  const HOURS = ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '00:00', '03:00', '06:00'];
+  const PARTS = ['Morning', '', 'Day', '', 'Sunset', '', 'Night', '', 'Morning'];
+  const time = document.getElementById('time'), part = document.getElementById('part');
+  const STEP = 600, FIRST = 1000, HOLD = 2800;
+  const rot = (d) => `rotate(${d}deg)`;
+  let timers = [];
+
+  const show = (i) => {
+    time.textContent = HOURS[i];
+    time.animate([{ opacity: .2, transform: 'translateY(-.18em)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .9, .3, 1)' });
+    if (PARTS[i] || part.textContent) {
+      part.textContent = PARTS[i];
+      part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    }
+    smalls[i].classList.add('on');
+  };
+  const tick = (i) => {
+    const from = (i - 1) * 45, to = i * 45;
+    // still, then an instant snap, a kick past the mark and a settle, like a clock's hand
+    mark.animate([{ transform: rot(from) }, { transform: rot(to + 2.5), offset: .3 }, { transform: rot(to - .8), offset: .62 }, { transform: rot(to) }],
+      { duration: 300, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' });
+    show(i);
+  };
+  const run = () => {
+    timers.forEach(clearTimeout); timers = [];
+    mark.getAnimations().forEach((a) => a.cancel());
+    mark.style.transform = rot(0);
+    smalls.forEach((s) => s.classList.remove('on'));
+    part.textContent = '';
+    show(0);
+    for (let i = 1; i <= 8; i++) timers.push(setTimeout(() => tick(i), FIRST + STEP * (i - 1)));
+    timers.push(setTimeout(run, FIRST + STEP * 7 + HOLD));
+  };
+  run();
+  const btn = document.createElement('button');
+  btn.className = 'replay'; btn.type = 'button'; btn.textContent = 'Replay';
+  btn.addEventListener('click', run);
+  document.body.appendChild(btn);
+</script>
+</body>
+</html>
