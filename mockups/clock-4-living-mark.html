@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./clock-kit.css">
 <style>
   /* Option 4, the living mark, from the brand guideline ("A brand that moves with the day"): no hand, no dial.
-     The mark itself is the clock. It ticks round in eighths, three hours a tick, from 06:00 morning (upright)
+     The mark itself is the clock. It ticks round in eighths, the time changing at the four hours, from 06:00 morning (upright)
      through 12:00 day, 18:00 sunset (upside down) and 00:00 night, back to morning; nothing added, nothing removed.
      The guideline's look: Bark, the mark in Terracotta, the words in cream; the row of small marks underneath is
      the guideline's grid, lighting up as the day goes round. */
@@ -58,8 +58,8 @@
   row.innerHTML = Array.from({ length: 9 }, (_, i) => `<svg viewBox="365 123 870 870" aria-hidden="true"><g style="transform: rotate(${i * 45}deg)">${shape}</g></svg>`).join('');
   const smalls = [...row.children];
 
-  // eight ticks of 45 degrees, three hours each, back to morning
-  const HOURS = ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00', '00:00', '03:00', '06:00'];
+  // eight ticks of 45 degrees, back to morning; the time changes only at the guideline's four (every other tick)
+  const HOURS = ['06:00', '', '12:00', '', '18:00', '', '00:00', '', '06:00'];
   const PARTS = ['Morning', '', 'Day', '', 'Sunset', '', 'Night', '', 'Morning'];
   const time = document.getElementById('time'), part = document.getElementById('part');
   const STEP = 600, FIRST = 1000, HOLD = 2800;
@@ -67,13 +67,12 @@
   let timers = [];
 
   const show = (i) => {
+    smalls[i].classList.add('on');
+    if (!HOURS[i]) return;
     time.textContent = HOURS[i];
     time.animate([{ opacity: .2, transform: 'translateY(-.18em)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .9, .3, 1)' });
-    if (PARTS[i] || part.textContent) {
-      part.textContent = PARTS[i];
-      part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-    }
-    smalls[i].classList.add('on');
+    part.textContent = PARTS[i];
+    part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
   };
   const tick = (i) => {
     const from = (i - 1) * 45, to = i * 45;
@@ -87,7 +86,6 @@
     mark.getAnimations().forEach((a) => a.cancel());
     mark.style.transform = rot(0);
     smalls.forEach((s) => s.classList.remove('on'));
-    part.textContent = '';
     show(0);
     for (let i = 1; i <= 8; i++) timers.push(setTimeout(() => tick(i), FIRST + STEP * (i - 1)));
     timers.push(setTimeout(run, FIRST + STEP * 7 + HOLD));
