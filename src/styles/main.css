@@ -453,19 +453,6 @@ a:hover > .roll > span { transform: translateY(-100%); }
 .story__time { font-size: 13px; font-weight: 600; letter-spacing: .08em; padding-top: 14px; border-top: 1px solid var(--line-n); }
 
 /* ---------- amenities hover list (Klausen) ---------- */
-/* Photo booth: picture left, the facts right */
-.booth { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 110px); padding: clamp(90px, 11vw, 160px) var(--gutter); background: var(--sand-2); }
-.booth__media { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; }
-.booth__media img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
-.booth__media:hover img { scale: 1.03; }
-.booth__new { position: absolute; left: 18px; top: 18px; padding: 7px 14px 6px; border-radius: 999px; background: var(--golden); color: var(--ink); font-family: var(--serif); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.booth__body { display: grid; justify-items: start; gap: 24px; }
-.booth__lede { max-width: 44ch; color: var(--muted); font-size: 1.1rem; }
-.booth__facts { display: grid; gap: 0; width: 100%; max-width: 480px; border-top: 1px solid var(--line); }
-.booth__facts div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.booth__facts dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.booth__facts dd { text-align: right; }
-@media (max-width: 900px) { .booth { grid-template-columns: 1fr; } }
 .amen { position: relative; background: var(--sand); padding: clamp(100px, 12vw, 170px) var(--gutter); }
 .amen__head { display: grid; gap: 22px; margin-bottom: clamp(40px, 5vw, 70px); }
 .amen__list { border-top: 1px solid var(--line); }
