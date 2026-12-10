@@ -13,10 +13,10 @@
   .warm { position: absolute; left: 50%; bottom: -30vh; width: 160vw; height: 80vh; translate: -50% 0; background: radial-gradient(closest-side, rgba(173, 69, 48, .35), transparent 70%); transition: opacity 1.4s; }
   .stay { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; font-style: italic; font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: .04em; }
   .stay--l { left: 12vw; } .stay--r { right: 12vw; }
-  .top, .skip { transition: color 1.4s ease-in-out; color: inherit; }
+  .screen .top, .screen .skip { transition: color 1.4s ease-in-out; color: inherit; }
   .dust { opacity: 0; transition: opacity 1.4s 1s; }
   .night { background: var(--soil); color: var(--cream); }
-  .night .top { color: var(--sand); }
+  .screen.night .top { color: var(--sand); }
   .night .warm { opacity: 0; }
   .night .dust { opacity: 1; }
   @media (max-width: 760px) { .stay { top: auto; bottom: 14vh; translate: none; } .stay--l { left: 18vw; } .stay--r { right: 18vw; } }
