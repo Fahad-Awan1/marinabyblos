@@ -1,20 +1,11 @@
 import { gsap, reduceMotion } from './gsap.js';
-import { mountPoster, posterImages } from './intro-poster.js';
-
-// two ways to open the site, chosen by the URL (two options for the client):
-//   default         the full intro: rings, the first-look poster (?intro=collage: the collage), teaser, COMING SOON
-//   ?intro=poster   only the ribbon poster, then the site
-const INTRO = new URLSearchParams(location.search).get('intro');
-const POSTER_ONLY = INTRO === 'poster';
-const POSTER = INTRO === 'collage' ? 'collage' : 'ribbon';
-const loadImg = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
 
 /*
  * Intro "The Unveiling" (the hotel's lobby is being redone):
- *   1. two turning rings of words on the dark, "Stay ... tuned"
- *   2. the dark lifts off the first-look poster (src/js/intro-poster.js: the ribbon, or the collage)
- *   3. the teaser: "Something new is rising", the countdown
- *   4. COMING S☉☾N (the O's are the sun and moon logo; the name is not shown until it is approved), "A refreshed experience awaits",
+ *   1. the Leven logo turning with the day, as in the brand guideline: no hand, the mark itself ticks round an
+ *      eighth at a time from 06:00 morning through day, sunset and night; "One symbol, ever changing with time"
+ *   2. the teaser: "Something new is rising", the countdown
+ *   3. COMING S☉☾N (the O's are the sun and moon logo; the name is not shown until it is approved), "A refreshed experience awaits",
  *      three cards of what is coming (lobby, coffee shop, co-working), Enter
  * It plays every time the site is opened, except when arriving from another page of the site.
  * "Skip" is there from the first second. Skipped entirely with reduced motion.
@@ -22,6 +13,15 @@ const loadImg = (src) => { const i = new Image(); i.src = src; return i.decode()
 const RAYS = 'M678.3 481.4L426.2 399.6M696.4 445.8L482.1 290M724.8 417.4L569 203.1M760.4 399.3L678.6 147.2M800 393L800 128M839.6 399.3L921.4 147.2M875.2 417.4L1031 203.1M903.6 445.8L1117.9 290M921.7 481.4L1173.8 399.6';
 const DOME = 'M672 540V521A128 128 0 0 1 928 521V540H883V521A83 83 0 0 0 717 521V540Z';
 const BODY = 'M407 500H717V540H407ZM883 500H1193V540H883ZM407 595H717A83 83 0 0 0 883 595H1193A393 393 0 0 1 407 595ZM438.2 625H691.1A113 113 0 0 0 908.9 625H1161.8A363 363 0 0 1 438.2 625Z';
+// the opening, from the brand guideline ("A brand that moves with the day"): the Leven mark turns round its own
+// centre (800 558, the middle of the square it is drawn in), the time below it, the guideline's row of small marks
+// in the mark's nine positions round the day, and the line "One symbol, ever changing with time"
+const RAY = (k) => { const a = (162 - 18 * k) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return `M${(800 + 128 * c).toFixed(1)} ${(521 - 128 * s).toFixed(1)}L${(800 + 393 * c).toFixed(1)} ${(521 - 393 * s).toFixed(1)}`; };
+const SHAPE = `${Array.from({ length: 9 }, (_, k) => `<path class="ray" d="${RAY(k)}"/>`).join('')}<path class="solid" d="${DOME}"/><path class="solid" fill-rule="evenodd" d="${BODY}"/>`;
+const turning = () => `<svg class="iu-turn" viewBox="365 123 870 870" aria-hidden="true"><g class="iu-turn__g">${SHAPE}</g></svg>
+  <p class="iu-time">06:00</p><p class="iu-part">Morning</p>
+  <div class="iu-row">${Array.from({ length: 9 }, (_, i) => `<svg viewBox="365 123 870 870" aria-hidden="true"><g transform="rotate(${i * 45} 800 558)">${SHAPE}</g></svg>`).join('')}</div>
+  <p class="iu-quote">One symbol, ever changing with time</p>`;
 const mark = () => `<svg class="mark" viewBox="400 120 800 875" aria-hidden="true"><path class="mark__rays" d="${RAYS}"/><path class="mark__sun" d="${DOME}"/><path class="mark__body" fill-rule="evenodd" d="${BODY}"/></svg>`;
 const IMG = (n) => `/img/lobby-new-${n}.jpg`;   // 1 reception, 2 lounge, 3 shelves
 const W = 1280, H = 853;                          // the photos' size; the sketch is drawn in these units
@@ -155,15 +155,10 @@ const markup = () => `
     <div class="iu-cards">${CARDS.map((c) => `<figure class="iu-card"><div class="iu-card__img"><img src="${c.img}" alt="${c.alt}"></div><figcaption><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c.icon]}</svg>${c.t}</figcaption></figure>`).join('')}<p class="iu-more">…and more on the way</p></div>
     <button class="iu-enter" type="button">Enter the hotel site <b>→</b></button>
   </div>
-  <div class="iu-first"></div>
   <div class="iu-blackout"></div>
   <div class="iu-curtain">
-    <div class="iu-rings">
-      <div class="iu-ring-wrap iu-ring-wrap--a"><div class="iu-ring" data-ring="Coming soon ✦ Coming soon ✦ "></div></div>
-      <div class="iu-ring-wrap iu-ring-wrap--b"><div class="iu-ring" data-ring="Something new ✦ Dubai Marina ✦ "></div></div>
-    </div>
-    <span class="iu-stay iu-stay--l">Stay</span><span class="iu-stay iu-stay--r">tuned</span>
-    <div class="iu-cbrand">${mark()}</div>
+    <p class="iu-stay">Stay tuned</p>
+    <div class="iu-rings">${turning()}</div>
   </div>
   <button class="iu-skip" type="button">Skip <b>→</b></button>`;
 
@@ -184,14 +179,11 @@ export function runIntro(pageReady = Promise.resolve()) {
     showBar();
     return Promise.resolve({ quick: true });
   }
-  if (POSTER_ONLY) return posterOnly(el, pageReady);
   el.innerHTML = markup();
   const $ = (s) => el.querySelector(s), $$ = (s) => [...el.querySelectorAll(s)];
   const room = $('.iu-room'), sketch = $('.iu-sketch');
   const s1 = $('.iu-s1'), s2 = $('.iu-s2'), color = $('.iu-color'), handline = $('.iu-handline');
   const cards = $$('.iu-card');
-  let leaveNow = () => {};
-  const first = mountPoster($('.iu-first'), POSTER, () => leaveNow());
 
   // keep each photo (and the sketch drawn on it) covering the screen, centred on what matters
   const place = (box, fx, fy) => {
@@ -227,11 +219,6 @@ export function runIntro(pageReady = Promise.resolve()) {
     const sx = g2.x + 690 * g2.s, sy = g2.y + 640 * g2.s;   // the spotlight on the cream chairs
     el.style.setProperty('--sx', `${sx}px`); el.style.setProperty('--sy', `${sy}px`);
     el.style.setProperty('--sr', `${Math.max(innerWidth, innerHeight) * (small ? .55 : .42)}px`);
-    const fs = Math.max(22, Math.min(innerWidth, innerHeight) * .062);
-    $$('.iu-ring').forEach((ring, k) => {
-      const txt = ring.dataset.ring, n = txt.length, size = fs * (k ? .78 : 1), r = (size * .7 * n) / (2 * Math.PI);
-      ring.innerHTML = [...txt].map((ch, i) => `<span style="font-size:${size}px;transform:rotateY(${(i * 360) / n}deg) translateZ(${r}px)">${ch}</span>`).join('');
-    });
   };
   layout();
   addEventListener('resize', layout);
@@ -267,20 +254,37 @@ export function runIntro(pageReady = Promise.resolve()) {
   tick(); const cdTimer = setInterval(tick, 1000);
   const sunMoon = gsap.to(O, { rotate: '+=180', duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 1.2, paused: true });
 
+  // the turning mark: like a clock it stands still between ticks, then snaps an eighth round in an instant, kicks
+  // a touch past and settles back; eight ticks, a tick every 0.6 s, from 06:00 back to 06:00. Each tick lights the
+  // next small mark in the row; the time changes only at the guideline's four (06:00, 12:00, 18:00, 00:00).
+  // The timeline runs 1.3 times fast (tl.timeScale), so 0.6 real seconds is .78 here.
+  const turn = $('.iu-turn__g'), time = $('.iu-time'), part = $('.iu-part'), smalls = $$('.iu-row svg');
+  const HOURS = ['06:00', '', '12:00', '', '18:00', '', '00:00', '', '06:00'];
+  const PARTS = ['Morning', '', 'Day', '', 'Sunset', '', 'Night', '', 'Morning'];
+  gsap.set(smalls[0], { opacity: 1 });
+  const STEP = .78, FIRST = .3;
+  const ticks = gsap.timeline();
+  for (let i = 1; i <= 8; i++) {
+    const at = FIRST + STEP * (i - 1), to = 45 * i;
+    ticks.to(turn, { rotation: to + 2.5, svgOrigin: '800 558', duration: .09, ease: 'power3.in' }, at)
+      .to(turn, { rotation: to, svgOrigin: '800 558', duration: .32, ease: 'elastic.out(1.2, .3)' }, at + .09)
+      .to(smalls[i], { opacity: 1, duration: .4, ease: 'power1.out' }, at + .05);
+    if (HOURS[i]) {
+      ticks.call(() => { time.textContent = HOURS[i]; part.textContent = PARTS[i]; }, null, at + .05)
+        .fromTo([time, part], { autoAlpha: .2, y: -8 }, { autoAlpha: 1, y: 0, duration: .34, immediateRender: false }, at + .05);
+    }
+  }
+
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    // the rings, "Stay tuned" and the logo grow in with CSS (intro.css), on the compositor
-    .addLabel('open', 2.3)
-    .to(['.iu-rings', '.iu-stay', '.iu-cbrand'], { autoAlpha: 0, scale: (i) => (i ? 1 : 1.25), duration: .6, ease: 'power2.in' }, 'open-=.2')
-    // where the curtain opened: the dark lifts off the first-look poster
+    // the mark, the time, the row, the line and "Stay tuned" come in with CSS (intro.css), on the compositor;
+    // then the mark ticks round the day (eight ticks, about 4.2 s)
+    .add(ticks, .55)
+    .addLabel('open', 7.9)
+    .to(['.iu-rings', '.iu-stay'], { autoAlpha: 0, scale: (i) => (i ? 1 : 1.08), duration: .6, ease: 'power2.in' }, 'open-=.2')
+    // then straight to the teaser, as before: the screen fades into it
     .set(s1, { opacity: 0 }, 'open')
-    .set('.iu-first', { autoAlpha: 1 }, 'open')
-    .add(() => first.play(), 'open')
-    .fromTo('.iu-curtain', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, 'open')
-    .set('.iu-curtain', { autoAlpha: 0 }, 'open+=1.2')
-    // then the teaser, as before
-    .addLabel('tease', 'open+=5.5')   // the poster stays about 4 s
-    .to('.iu-first', { autoAlpha: 0, duration: .9, ease: 'power1.inOut' }, 'tease')
-    .add(() => first.stop(), 'tease+=1')
+    .addLabel('tease', 'open')
+    .to('.iu-curtain', { autoAlpha: 0, duration: .8, ease: 'power1.inOut' }, 'tease')
     .to('.iu-teaser', { autoAlpha: 1, duration: .8 }, 'tease')
     .from('.tz-top, .tz-sun', { autoAlpha: 0, y: 24, duration: .9, stagger: .12 }, 'tease+=.3')
     .from('.tz-h .tzw', { autoAlpha: 0, y: 34, duration: 1, stagger: .09, ease: 'expo.out' }, 'tease+=.6')
@@ -302,13 +306,12 @@ export function runIntro(pageReady = Promise.resolve()) {
     .add(() => sunMoon.play());
   tl.timeScale(1.3);
 
-  // the rings wait for the page to finish setting up, and (at most 2.5 s) for the poster's photos and the font, so the poster never opens half-loaded
-  const load = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
-  const photos = Promise.all(posterImages(POSTER).map(load).concat(document.fonts.ready));
+  // the clock waits for the page to finish setting up, and (at most 2.5 s) for the font; the photos of the
+  // last screen keep loading behind it, they are needed seconds later
+  const photos = document.fonts.ready;
   [IMG(1), IMG(2), IMG(3), '/img/coming-soon.jpg', '/img/coming-lobby.jpg', '/img/coming-coffee.jpg', '/img/coming-cowork.jpg'].forEach((src) => { new Image().src = src; });
   const ready = Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 2500))]), pageReady]);
-  // the poster measures itself while the rings still turn (they spin on the compositor), and moves a frame later
-  tl.addPause('open-=.2', () => ready.then(() => { first.prepare(); requestAnimationFrame(() => requestAnimationFrame(() => tl.resume())); }));
+  tl.addPause('open-=.2', () => ready.then(() => tl.resume()));
 
   return new Promise((resolve) => {
     let done = false;
@@ -317,42 +320,14 @@ export function runIntro(pageReady = Promise.resolve()) {
       el.classList.add('is-leaving');
       setTimeout(() => resolve({ quick: false }), 450);   // the hero starts its entrance while the iris closes
       setTimeout(() => {
-        tl.kill(); sunMoon.kill(); clearInterval(cdTimer); first.stop();
+        tl.kill(); sunMoon.kill(); clearInterval(cdTimer);
         removeEventListener('resize', layout);
         el.remove();
         showBar();
       }, 1150);
     };
-    leaveNow = leave;
     $$('.iu-enter, .iu-hit').forEach((b) => b.addEventListener('click', leave));
     $('.iu-skip').addEventListener('click', leave);
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
-  });
-}
-
-// Option 2: only the ribbon poster. While the page sets itself up the poster shows its logo on sand; it makes
-// its entrance once that and its photos are ready, and leaves for the site on Enter, Skip, the logo or Escape.
-function posterOnly(el, pageReady) {
-  el.innerHTML = '<div class="iu-first"></div><button class="iu-skip" type="button">Skip <b>→</b></button>';
-  const box = el.querySelector('.iu-first');
-  let leaveNow = () => {};
-  const first = mountPoster(box, 'ribbon', () => leaveNow());
-  gsap.set(box, { autoAlpha: 1 });
-  const photos = Promise.all(posterImages('ribbon').map(loadImg).concat(document.fonts.ready));
-  Promise.all([Promise.race([photos, new Promise((r) => setTimeout(r, 3000))]), pageReady]).then(() => {
-    first.prepare();
-    requestAnimationFrame(() => requestAnimationFrame(() => first.play()));
-  });
-  return new Promise((resolve) => {
-    let done = false;
-    const leave = () => {
-      if (done) return; done = true;
-      el.classList.add('is-leaving');
-      setTimeout(() => resolve({ quick: false }), 450);   // the hero starts its entrance while the iris closes
-      setTimeout(() => { first.stop(); el.remove(); showBar(); }, 1150);
-    };
-    leaveNow = leave;
-    el.querySelector('.iu-skip').addEventListener('click', leave);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
   });
 }

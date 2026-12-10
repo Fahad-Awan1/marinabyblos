@@ -3,9 +3,6 @@
    Every class is prefixed ip- (ipw- ribbon, ipv- collage) so the site's scripts and styles never touch them;
    the site's .display and .eyebrow are copied here as .ip-display and .ip-eyebrow for that reason. */
 
-/* option 2 (?intro=poster): the intro is the poster alone, so it starts on sand, not on the dark */
-.intro-poster-only .intro { background: #f7fafd; }
-
 /* the layer, between the teaser (9) and the rings on the dark (20) */
 .iu-first { position: absolute; inset: 0; z-index: 15; visibility: hidden; }
 /* the intro keeps the warm Leven palette; the poster takes the site's colours back */
