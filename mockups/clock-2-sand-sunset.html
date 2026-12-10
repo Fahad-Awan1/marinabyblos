@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock screen 2 · Sand at sunset</title>
+<link rel="stylesheet" href="./clock-kit.css">
+<style>
+  /* Option 2, Sand at sunset: daylight first. The screen is Sand, the logo in Soil, the faded rays in Clay; each
+     tick darkens a ray. When the clock completes the sun sets: the screen turns to Soil and the logo to Sand, the
+     dust comes out, so the next screen (the dark teaser) follows on naturally. "Stay ... tuned" either side, as now. */
+  .screen { background: var(--sand); color: var(--soil); transition: background-color 1.4s ease-in-out, color 1.4s ease-in-out; }
+  .warm { position: absolute; left: 50%; bottom: -30vh; width: 160vw; height: 80vh; translate: -50% 0; background: radial-gradient(closest-side, rgba(173, 69, 48, .35), transparent 70%); transition: opacity 1.4s; }
+  .stay { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; font-style: italic; font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: .04em; }
+  .stay--l { left: 12vw; } .stay--r { right: 12vw; }
+  .top, .skip { transition: color 1.4s ease-in-out; color: inherit; }
+  .dust { opacity: 0; transition: opacity 1.4s 1s; }
+  .night { background: var(--soil); color: var(--cream); }
+  .night .top { color: var(--sand); }
+  .night .warm { opacity: 0; }
+  .night .dust { opacity: 1; }
+  @media (max-width: 760px) { .stay { top: auto; bottom: 14vh; translate: none; } .stay--l { left: 18vw; } .stay--r { right: 18vw; } }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="warm"></div>
+  <p class="top">Dubai Marina · 2027</p>
+  <span class="skip">Skip →</span>
+  <span class="stay stay--l">Stay</span><span class="stay stay--r">tuned</span>
+</main>
+<script type="module">
+  import { makeClock, loop, dust } from './clock-kit.js';
+  const screen = document.querySelector('.screen');
+  dust(screen, 26);
+  const k = makeClock(screen, { unlit: 'rgba(182, 120, 84, .55)', lit: '#261111', flash: '#ad4530', sun: '#ad4530', body: '#261111',
+    hour: '#261111', sec: '#e45540', pin: '#c49865', pinRing: '#261111' });
+  // the sun sets: everything that was Soil turns to Sand, as the screen goes dark
+  const toNight = () => {
+    screen.classList.add('night');
+    const opt = { duration: 1400, easing: 'ease-in-out', fill: 'forwards' };
+    k.rays.forEach((r) => r.animate([{ stroke: getComputedStyle(r).stroke }, { stroke: '#c49865' }], opt));
+    k.svg.querySelector('.body').animate([{ fill: '#261111' }, { fill: '#c49865' }], opt);
+    k.hour.animate([{ stroke: '#261111' }, { stroke: '#eae5dc' }], opt);
+    k.sun.animate([{ fill: '#ad4530' }, { fill: '#e45540' }], opt);
+  };
+  loop(k, { hold: 3400, onReset: () => screen.classList.remove('night'), onDone: () => setTimeout(toNight, 500) });
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock screen 3 · Stay tuned, letter by letter</title>
+<link rel="stylesheet" href="./clock-kit.css">
+<style>
+  /* Option 3, letter by letter: "STAY TUNED" has nine letters, the logo nine rays. Each tick lights a ray and sets
+     one letter, so the words are spelled out in time with the clock. Bark, warmed by a Terracotta glow from above
+     and darkened to Soil at the edges; the big caps in the cream of COMING SOON, so the last screen rhymes with it. */
+  .screen { background: radial-gradient(120% 80% at 50% 0%, rgba(173, 69, 48, .55), transparent 60%), radial-gradient(140% 120% at 50% 50%, var(--bark) 30%, var(--soil) 100%); color: var(--cream); }
+  .stack { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(14px, 3.4vh, 36px); }
+  .stack .clock { height: min(36vh, 62vw); }
+  .word { display: flex; gap: .06em; font-size: clamp(2.6rem, 8vw, 7.4rem); line-height: .9; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 10px 60px rgba(0, 0, 0, .5); }
+  .word .gap { width: .45em; }
+  .word b { font-weight: 400; display: inline-block; color: transparent; -webkit-text-stroke: 1px rgba(196, 152, 101, .28); }
+  .word b.on { animation: set .7s var(--ease) forwards; }
+  @keyframes set { 0% { color: var(--ember); -webkit-text-stroke-color: transparent; translate: 0 -.12em; } 100% { color: var(--cream); -webkit-text-stroke-color: transparent; translate: 0 0; } }
+  .where { font: 700 clamp(1.3rem, 2.4vw, 2rem)/1 var(--hand); color: var(--sand); rotate: -3deg; opacity: 0; translate: 0 10px; transition: opacity .8s, translate .8s var(--ease); }
+  .done .where { opacity: 1; translate: 0 0; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <p class="top">Dubai Marina · 2027</p>
+  <span class="skip">Skip →</span>
+  <div class="stack" id="stack">
+    <p class="word" aria-label="Stay tuned"><b>S</b><b>T</b><b>A</b><b>Y</b><span class="gap"></span><b>T</b><b>U</b><b>N</b><b>E</b><b>D</b></p>
+    <p class="where">Almost time</p>
+  </div>
+</main>
+<script type="module">
+  import { makeClock, loop } from './clock-kit.js';
+  const screen = document.querySelector('.screen'), stack = document.getElementById('stack');
+  const letters = [...document.querySelectorAll('.word b')];
+  const k = makeClock(stack, { unlit: 'rgba(38, 17, 17, .55)', lit: '#c49865', flash: '#e45540', sun: '#e45540', body: '#c49865',
+    hour: '#eae5dc', sec: '#e45540', pin: '#642a1b', pinRing: '#c49865' });
+  stack.prepend(k.svg);
+  loop(k, {
+    onReset: () => { screen.classList.remove('done'); letters.forEach((l) => l.classList.remove('on')); },
+    onTick: (i) => letters[i].classList.add('on'),
+    onDone: () => screen.classList.add('done'),
+  });
+</script>
+</body>
+</html>

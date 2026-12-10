@@ -82,5 +82,15 @@ export default defineConfig({
     target: 'es2020',
     cssMinify: true,
     assetsInlineLimit: 4096,
+    // the site, plus the clock-screen mockups for the client (served at /mockups/clock-options.html)
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        clockOptions: 'mockups/clock-options.html',
+        clock1: 'mockups/clock-1-ember-night.html',
+        clock2: 'mockups/clock-2-sand-sunset.html',
+        clock3: 'mockups/clock-3-letter-by-letter.html',
+      },
+    },
   },
 });

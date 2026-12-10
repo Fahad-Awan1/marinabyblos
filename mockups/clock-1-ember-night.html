@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock screen 1 · Ember night</title>
+<link rel="stylesheet" href="./clock-kit.css">
+<style>
+  /* Option 1, Ember night: the teaser's own world, one step earlier. Soil, the teaser's ember glow and drifting
+     sand dust; the logo in Sand with a fine sunrise dial around it that fills up to the hand; "Stay tuned" in the
+     teaser's hand-written ember, underlined when the clock completes. Flows straight into the teaser. */
+  .screen { background: var(--soil); color: var(--sand); }
+  .glow { position: absolute; left: 50%; top: 46%; width: min(1000px, 130vw); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(228, 85, 64, .2), rgba(100, 42, 27, .35) 45%, transparent 72%); animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { scale: .92; opacity: .75; } 50% { scale: 1.06; opacity: 1; } }
+  .stack { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(8px, 2vh, 22px); }
+  .tuned { position: relative; font: 700 clamp(1.8rem, 3.6vw, 3rem)/1 var(--hand); color: var(--ember); rotate: -3deg; }
+  .tuned::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: -.12em; height: 3px; border-radius: 3px; background: var(--ember); transform-origin: left; scale: 0 1; transition: scale .9s var(--ease); }
+  .done .tuned::after { scale: 1 1; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="glow"></div>
+  <p class="top">Dubai Marina · 2027</p>
+  <span class="skip">Skip →</span>
+  <div class="stack" id="stack"><p class="tuned">Stay tuned</p></div>
+</main>
+<script type="module">
+  import { makeClock, loop, dust } from './clock-kit.js';
+  const screen = document.querySelector('.screen'), stack = document.getElementById('stack');
+  dust(screen, 26);
+  const k = makeClock(stack, { arc: true, unlit: '#642a1b', lit: '#c49865', flash: '#e45540', sun: '#e45540', body: '#c49865',
+    hour: '#eae5dc', sec: '#e45540', pin: '#261111', pinRing: '#c49865', arcOff: 'rgba(182, 120, 84, .25)', arcOn: '#b67854' });
+  stack.prepend(k.svg);
+  loop(k, { onReset: () => screen.classList.remove('done'), onDone: () => screen.classList.add('done') });
+</script>
+</body>
+</html>
